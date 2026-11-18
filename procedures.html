@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Procedures | Aurelia Aesthetic Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231B2D4B' stroke='%23D4A853' stroke-width='1.5'/%3E%3Cpath d='M16 5C19.2 10 20 14.5 16 20.5C12 14.5 12.8 10 16 5Z' fill='none' stroke='%23D4A853' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M16 20.5C12 17.8 8.5 14 8 10C11.2 11.3 13.8 14.2 16 20.5Z' fill='none' stroke='%23D4A853' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M16 20.5C20 17.8 23.5 14 24 10C20.8 11.3 18.2 14.2 16 20.5Z' fill='none' stroke='%23D4A853' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='25' r='1.3' fill='%23D4A853'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container h-100 d-flex align-items-center justify-content-between gap-3">
+      <a href="index.html" class="brand-mark"><span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4C19.5 9.5 20.5 14.5 16 21C11.5 14.5 12.5 9.5 16 4Z"/><path d="M16 21C11.5 18 7.5 14 7 9.5C10.5 11 13.5 14 16 21Z"/><path d="M16 21C20.5 18 24.5 14 25 9.5C21.5 11 18.5 14 16 21Z"/><path d="M8 25.5C10.5 23.8 13.2 23 16 23C18.8 23 21.5 23.8 24 25.5"/><circle cx="16" cy="27" r="1.2" fill="currentColor" stroke="none"/></svg></span><span class="brand-text-wrap"><span class="brand-name" data-i18n="brandName">Aurelia</span><span class="brand-sub" data-i18n="brandSub">Aesthetic Clinic</span></span></a>
+      <nav class="d-none d-xl-block" aria-label="Primary Navigation">
+        <ul class="desktop-nav">
+          <li><a href="index.html" class="nav-link-item" data-i18n="navHome1">Home 1</a></li>
+          <li><a href="home-2.html" class="nav-link-item" data-i18n="navHome2">Home 2</a></li>
+          <li><a href="about.html" class="nav-link-item" data-i18n="navAbout">About</a></li>
+          <li><a href="procedures.html" class="nav-link-item" data-i18n="navProcedures">Procedures</a></li>
+          <li><a href="surgeons.html" class="nav-link-item" data-i18n="navSurgeons">Surgeons</a></li>
+          
+          <li><a href="contact.html" class="nav-link-item" data-i18n="navContact">Contact</a></li>
+          <li><a href="patient-portal.html?view=dashboard" class="nav-link-item" data-i18n="navDashboard">Dashboard</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-control-btn d-none d-xl-inline-flex" data-dir-toggle><i class="bi bi-arrow-left-right"></i><span>RTL</span></button>
+        <button type="button" class="icon-control-btn d-none d-xl-inline-flex" data-theme-toggle><i class="bi bi-moon-stars"></i><span class="theme-label">Dark</span></button>
+        <a href="patient-portal.html?view=login" class="btn-luxury d-none d-xl-inline-flex py-2 px-3" data-i18n="navLogin">Login</a>
+        <button type="button" id="mobileMenuOpen" class="icon-control-btn d-xl-none" aria-label="Open Menu"><i class="bi bi-list fs-5"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileBackdrop" class="mobile-backdrop"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div>
+      <div class="d-flex align-items-center justify-content-between pb-3 border-bottom"><span class="brand-name" data-i18n="brandName">Aurelia</span><button type="button" id="mobileMenuClose" class="icon-control-btn" aria-label="Close Menu"><i class="bi bi-x-lg"></i></button></div>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" data-i18n="navHome1">Home 1</a></li><li><a href="home-2.html" data-i18n="navHome2">Home 2</a></li><li><a href="about.html" data-i18n="navAbout">About</a></li><li><a href="procedures.html" data-i18n="navProcedures">Procedures</a></li><li><a href="surgeons.html" data-i18n="navSurgeons">Surgeons</a></li><li><a href="contact.html" data-i18n="navContact">Contact</a></li><li><a href="patient-portal.html?view=dashboard" data-i18n="navDashboard">Dashboard</a></li>
+      </ul>
+    </div>
+    <div class="d-grid gap-2 pt-3 border-top">
+      <div class="d-flex gap-2"><button type="button" class="icon-control-btn flex-fill" data-dir-toggle><i class="bi bi-arrow-left-right"></i><span>RTL</span></button><button type="button" class="icon-control-btn flex-fill" data-theme-toggle><i class="bi bi-moon-stars"></i><span class="theme-label">Dark</span></button></div>
+      <a href="patient-portal.html?view=login" class="btn-luxury text-center" data-i18n="navLogin">Login</a>
+    </div>
+  </aside>
+
+  <main>
+    <section class="inner-page-hero">
+      <div class="container">
+        <div class="inner-page-hero-content reveal">
+          <span class="eyebrow justify-content-center" data-en="Procedure Catalogue" data-ar="دليل الإجراءات">Procedure Catalogue</span>
+          <h1 class="display-4 mb-2" data-en="Facial, Body &amp; Non-Surgical Treatments" data-ar="إجراءات الوجه والجسم والعلاجات غير الجراحية">Facial, Body &amp; Non-Surgical Treatments</h1>
+          <p class="text-muted-custom mb-0" data-en="Explore our curated surgical and non-surgical treatments. Suitability requires an in-person clinical evaluation." data-ar="تصفح إجراءاتنا الجراحية وغير الجراحية. تتطلب ملاءمة الإجراء تقييماً طبياً شخصياً.">Explore our curated surgical and non-surgical treatments. Suitability requires an in-person clinical evaluation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad section-ivory">
+      <div class="container">
+        <div class="row align-items-center justify-content-between g-3 mb-5">
+          <div class="col-lg-7">
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn-luxury-outline py-2 px-3 active" data-proc-filter="all" data-en="All Procedures" data-ar="جميع الإجراءات">All Procedures</button>
+              <button type="button" class="btn-luxury-outline py-2 px-3" data-proc-filter="facial" data-en="Facial" data-ar="الوجه">Facial</button>
+              <button type="button" class="btn-luxury-outline py-2 px-3" data-proc-filter="body" data-en="Body" data-ar="الجسم">Body</button>
+              <button type="button" class="btn-luxury-outline py-2 px-3" data-proc-filter="non-surgical" data-en="Non-Surgical" data-ar="غير جراحي">Non-Surgical</button>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <input id="procedureSearchInput" type="search" class="form-control form-control-luxury" placeholder="Search procedures..." data-placeholder-en="Search procedures..." data-placeholder-ar="ابحث عن إجراء...">
+          </div>
+        </div>
+        <div class="row g-4" id="proceduresCatalogGrid">
+          <!-- FACIAL -->
+          <div class="col-md-6 col-lg-4" data-proc-card data-cat="facial">
+            <a href="procedure-details.html?procedure=rhinoplasty" class="proc-arch-card">
+              <div class="proc-arch-media">
+                <span class="proc-cat-badge" data-en="Facial" data-ar="الوجه">Facial</span>
+                <img src="assets/images/26.jpg" loading="lazy" alt="Rhinoplasty consultation">
+              </div>
+              <div class="proc-arch-body">
+                <div class="proc-arch-meta">
+                  <span class="small text-muted-custom text-uppercase" style="letter-spacing:0.1em;font-size:0.72rem;">Clinical Procedure</span>
+                  <span class="proc-arch-num">01</span>
+                </div>
+                <h2 class="h4 mb-2">Rhinoplasty</h2>
+                <p class="small text-muted-custom proc-arch-desc mb-3">Refining nasal proportions to harmonize with facial structure and breathing comfort.</p>
+                <div class="proc-arch-cta">
+                  <span data-i18n="exploreDetails">Explore Details</span>
+                  <span class="proc-arrow-circle"><i class="bi bi-arrow-right icon-directional"></i></span>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4" data-proc-card data-cat="facial">
+            <a href="procedure-details.html?procedure=facelift" class="proc-arch-card">
+              <div class="proc-arch-media">
+                <span class="proc-cat-badge" data-en="Facial" data-ar="الوجه">Facial</span>
+                <img src="assets/images/25.jpg" loading="lazy" alt="Facelift consultation">
+              </div>
+              <div class="proc-arch-body">
+                <div class="proc-arch-meta">
+                  <span class="small text-muted-custom text-uppercase" style="letter-spacing:0.1em;font-size:0.72rem;">Clinical Procedure</span>
+                  <span class="proc-arch-num">02</span>
+                </div>
+                <h2 class="h4 mb-2">Facelift</h2>
+                <p class="small text-muted-custom proc-arch-desc mb-3">Restoring mid-face and jawline support while preserving natural expression.</p>
+                <div class="proc-arch-cta">
+                  <span data-i18n="exploreDetails">Explore Details</span>
+                  <span class="proc-arrow-circle"><i class="bi bi-arrow-right icon-directional"></i></span>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4" data-proc-card data-cat="facial">
+            <a href="procedure-details.html?procedure=eyelid-surgery" class="proc-arch-card">
+              <div class="proc-arch-media">
+                <span class="proc-cat-badge" data-en="Facial" data-ar="الوجه">Facial</span>
+                <img src="assets/images/57.jpg" loading="lazy" alt="Eyelid surgery precision">
+              </div>
+              <div class="proc-arch-body">
+                <div class="proc-arch-meta">
+                  <span class="small text-muted-custom text-uppercase" style="letter-spacing:0.1em;font-size:0.72rem;">Clinical Procedure</span>
+                  <span class="proc-arch-num">03</span>
+                </div>
+                <h2 class="h4 mb-2">Eyelid Surgery</h2>
+                <p class="small text-muted-custom proc-arch-desc mb-3">Refreshing upper and lower eyelids for a brighter, rested eye contour.</p>
+                <div class="proc-arch-cta">
+                  <span data-i18n="exploreDetails">Explore Details</span>
+                  <span class="proc-arrow-circle"><i class="bi bi-arrow-right icon-directional"></i></span>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4" data-proc-card data-cat="facial">
+            <a href="procedure-details.html?procedure=facial-rejuvenation" class="proc-arch-card">
+              <div class="proc-arch-media">
+                <span class="proc-cat-badge" data-en="Facial" data-ar="الوجه">Facial</span>
+                <img src="assets/images/17.jpg" loading="lazy" alt="Facial rejuvenation">
+              </div>
+              <div class="proc-arch-body">
+                <div class="proc-arch-meta">
+                  <span class="small text-muted-custom text-uppercase" style="letter-spacing:0.1em;font-size:0.72rem;">Clinical Procedure</span>
+                  <span class="proc-arch-num">04</span>
+                </div>
+                <h2 class="h4 mb-2">Facial Rejuvenation</h2>
+                <p class="small text-muted-custom proc-arch-desc mb-3">Tailored multi-modality plans for skin luminosity and texture.</p>
+                <div class="proc-arch-cta">
+                  <span data-i18n="exploreDetails">Explore Details</span>
+                  <span class="proc-arrow-circle"><i class="bi bi-arrow-right icon-directional"></i></span>
+                </div>
+              </div>
+            </a>
+          </div>
+          <!-- BODY -->
+          <div class="col-md-6 col-lg-4" data-proc-card data-cat="body">
+            <a href="procedure-details.html?procedure=liposuction" class="proc-arch-card">
+              <div class="proc-arch-media">
+                <span class="proc-cat-badge" data-en="Body" data-ar="الجسم">Body</span>
+                <img src="assets/images/55.jpg" loading="lazy" alt="Liposuction recovery care">
+              </div>
+              <div class="proc-arch-body">
+                <div class="proc-arch-meta">
+                  <span class="small text-muted-custom text-uppercase" style="letter-spacing:0.1em;font-size:0.72rem;">Clinical Procedure</span>
+                  <span class="proc-arch-num">05</span>
+                </div>
+                <h2 class="h4 mb-2">Liposuction</h2>
+                <p class="small text-muted-custom proc-arch-desc mb-3">Targeted sculpting to refine localized contours.</p>
+                <div class="proc-arch-cta">
+                  <span data-i18n="exploreDetails">Explore Details</span>
+                  <span class="proc-arrow-circle"><i class="bi bi-arrow-right icon-directional"></i></span>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4" data-proc-card data-cat="body">
+            <a href="procedure-details.html?procedure=body-contouring" class="proc-arch-card">
+              <div class="proc-arch-media">
+                <span class="proc-cat-badge" data-en="Body" data-ar="الجسم">Body</span>
+                <img src="assets/images/54.jpg" loading="lazy" alt="Body contouring">
+              </div>
+              <div class="proc-arch-body">
+                <div class="proc-arch-meta">
+                  <span class="small text-muted-custom text-uppercase" style="letter-spacing:0.1em;font-size:0.72rem;">Clinical Procedure</span>
+                  <span class="proc-arch-num">06</span>
+                </div>
+                <h2 class="h4 mb-2">Body Contouring</h2>
+                <p class="small text-muted-custom proc-arch-desc mb-3">Comprehensive sculpting and skin-firming silhouette plans.</p>
+                <div class="proc-arch-cta">
+                  <span data-i18n="exploreDetails">Explore Details</span>
+                  <span class="proc-arrow-circle"><i class="bi bi-arrow-right icon-directional"></i></span>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4" data-proc-card data-cat="body">
+            <a href="procedure-details.html?procedure=breast-surgery" class="proc-arch-card">
+              <div class="proc-arch-media">
+                <span class="proc-cat-badge" data-en="Body" data-ar="الجسم">Body</span>
+                <img src="assets/images/56.jpg" loading="lazy" alt="Breast surgery">
+              </div>
+              <div class="proc-arch-body">
+                <div class="proc-arch-meta">
+                  <span class="small text-muted-custom text-uppercase" style="letter-spacing:0.1em;font-size:0.72rem;">Clinical Procedure</span>
+                  <span class="proc-arch-num">07</span>
+                </div>
+                <h2 class="h4 mb-2">Breast Surgery</h2>
+                <p class="small text-muted-custom proc-arch-desc mb-3">Individualized augmentation, lift, or reduction focused on balance.</p>
+                <div class="proc-arch-cta">
+                  <span data-i18n="exploreDetails">Explore Details</span>
+                  <span class="proc-arrow-circle"><i class="bi bi-arrow-right icon-directional"></i></span>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4" data-proc-card data-cat="body">
+            <a href="procedure-details.html?procedure=tummy-tuck" class="proc-arch-card">
+              <div class="proc-arch-media">
+                <span class="proc-cat-badge" data-en="Body" data-ar="الجسم">Body</span>
+                <img src="assets/images/62.jpg" loading="lazy" alt="Tummy tuck">
+              </div>
+              <div class="proc-arch-body">
+                <div class="proc-arch-meta">
+                  <span class="small text-muted-custom text-uppercase" style="letter-spacing:0.1em;font-size:0.72rem;">Clinical Procedure</span>
+                  <span class="proc-arch-num">08</span>
+                </div>
+                <h2 class="h4 mb-2">Tummy Tuck</h2>
+                <p class="small text-muted-custom proc-arch-desc mb-3">Smoothing the abdominal profile with refined scar placement.</p>
+                <div class="proc-arch-cta">
+                  <span data-i18n="exploreDetails">Explore Details</span>
+                  <span class="proc-arrow-circle"><i class="bi bi-arrow-right icon-directional"></i></span>
+                </div>
+              </div>
+            </a>
+          </div>
+          <!-- NON-SURGICAL -->
+          <div class="col-md-6 col-lg-4" data-proc-card data-cat="non-surgical">
+            <a href="procedure-details.html?procedure=skin-treatments" class="proc-arch-card">
+              <div class="proc-arch-media">
+                <span class="proc-cat-badge" data-en="Non-Surgical" data-ar="غير جراحي">Non-Surgical</span>
+                <img src="assets/images/15.jpg" loading="lazy" alt="Skin rejuvenation">
+              </div>
+              <div class="proc-arch-body">
+                <div class="proc-arch-meta">
+                  <span class="small text-muted-custom text-uppercase" style="letter-spacing:0.1em;font-size:0.72rem;">Clinical Procedure</span>
+                  <span class="proc-arch-num">09</span>
+                </div>
+                <h2 class="h4 mb-2">Skin Rejuvenation</h2>
+                <p class="small text-muted-custom proc-arch-desc mb-3">Medical-grade hydration and barrier renewal.</p>
+                <div class="proc-arch-cta">
+                  <span data-i18n="exploreDetails">Explore Details</span>
+                  <span class="proc-arrow-circle"><i class="bi bi-arrow-right icon-directional"></i></span>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4" data-proc-card data-cat="non-surgical">
+            <a href="procedure-details.html?procedure=laser-treatments" class="proc-arch-card">
+              <div class="proc-arch-media">
+                <span class="proc-cat-badge" data-en="Non-Surgical" data-ar="غير جراحي">Non-Surgical</span>
+                <img src="assets/images/9.jpg" loading="lazy" alt="Laser treatments">
+              </div>
+              <div class="proc-arch-body">
+                <div class="proc-arch-meta">
+                  <span class="small text-muted-custom text-uppercase" style="letter-spacing:0.1em;font-size:0.72rem;">Clinical Procedure</span>
+                  <span class="proc-arch-num">10</span>
+                </div>
+                <h2 class="h4 mb-2">Laser Treatments</h2>
+                <p class="small text-muted-custom proc-arch-desc mb-3">Precision light platforms for pigment clarity and tone.</p>
+                <div class="proc-arch-cta">
+                  <span data-i18n="exploreDetails">Explore Details</span>
+                  <span class="proc-arrow-circle"><i class="bi bi-arrow-right icon-directional"></i></span>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4" data-proc-card data-cat="non-surgical">
+            <a href="procedure-details.html?procedure=injectable-treatments" class="proc-arch-card">
+              <div class="proc-arch-media">
+                <span class="proc-cat-badge" data-en="Non-Surgical" data-ar="غير جراحي">Non-Surgical</span>
+                <img src="assets/images/58.jpg" loading="lazy" alt="Injectable treatments">
+              </div>
+              <div class="proc-arch-body">
+                <div class="proc-arch-meta">
+                  <span class="small text-muted-custom text-uppercase" style="letter-spacing:0.1em;font-size:0.72rem;">Clinical Procedure</span>
+                  <span class="proc-arch-num">11</span>
+                </div>
+                <h2 class="h4 mb-2">Injectable Treatments</h2>
+                <p class="small text-muted-custom proc-arch-desc mb-3">Subtle, anatomically guided facial balancing.</p>
+                <div class="proc-arch-cta">
+                  <span data-i18n="exploreDetails">Explore Details</span>
+                  <span class="proc-arrow-circle"><i class="bi bi-arrow-right icon-directional"></i></span>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4" data-proc-card data-cat="non-surgical">
+            <a href="procedure-details.html?procedure=hair-restoration" class="proc-arch-card">
+              <div class="proc-arch-media">
+                <span class="proc-cat-badge" data-en="Non-Surgical" data-ar="غير جراحي">Non-Surgical</span>
+                <img src="assets/images/63.jpg" loading="lazy" alt="Hair restoration">
+              </div>
+              <div class="proc-arch-body">
+                <div class="proc-arch-meta">
+                  <span class="small text-muted-custom text-uppercase" style="letter-spacing:0.1em;font-size:0.72rem;">Clinical Procedure</span>
+                  <span class="proc-arch-num">12</span>
+                </div>
+                <h2 class="h4 mb-2">Hair Restoration</h2>
+                <p class="small text-muted-custom proc-arch-desc mb-3">Micro-follicular techniques and scalp vitality therapies.</p>
+                <div class="proc-arch-cta">
+                  <span data-i18n="exploreDetails">Explore Details</span>
+                  <span class="proc-arrow-circle"><i class="bi bi-arrow-right icon-directional"></i></span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <p id="proceduresEmptyMsg" class="text-center text-muted-custom py-5 d-none" data-en="No matching procedures found." data-ar="لم يتم العثور على إجراءات مطابقة.">No matching procedures found.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 03: HOW WE PERSONALIZE YOUR PROCEDURE -->
+    <section class="section-pad bg-surface">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 reveal-left">
+            <div class="reveal-image-mask shadow-lg rounded-4">
+              <img src="assets/images/38.jpg" loading="lazy" alt="Specialist reviewing digital facial analysis with patient" class="w-100" style="aspect-ratio:4/3;object-fit:cover;">
+            </div>
+          </div>
+          <div class="col-lg-6 reveal-right">
+            <span class="eyebrow">Individualized Planning</span>
+            <h2 class="display-5 mb-3">How We Tailor Every Treatment Plan</h2>
+            <p class="text-muted-custom mb-4">
+              No two patients share the exact same anatomy or goals. Every procedure begins with a thorough in-person medical evaluation to determine safe suitability and realistic outcomes.
+            </p>
+            <div class="d-grid">
+              <div class="editorial-hairline-item">
+                <h3 class="h6 text-gold mb-1">01. Anatomical &amp; Skin Analysis</h3>
+                <p class="small text-muted-custom mb-0">Detailed proportion review and digital skin imaging prior to any recommendation.</p>
+              </div>
+              <div class="editorial-hairline-item">
+                <h3 class="h6 text-gold mb-1">02. Clear Surgical &amp; Non-Surgical Options</h3>
+                <p class="small text-muted-custom mb-0">Honest discussion of expected recovery timelines, preparation, and aftercare.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: PREPARATION, RECOVERY & CONSULTATION CTA -->
+    <section class="section-pad section-ivory">
+      <div class="container">
+        <div class="text-center mx-auto section-header-wrap reveal" style="max-width: 640px;">
+          <span class="eyebrow justify-content-center">Before &amp; After Your Visit</span>
+          <h2 class="display-5 mb-2">Preparation &amp; Recovery Support</h2>
+          <p class="text-muted-custom mb-0">Structured guidance at every stage so you feel informed, comfortable, and supported.</p>
+        </div>
+
+        <div class="row g-0 pt-3 border-top reveal">
+          <div class="col-md-4 editorial-open-col ps-md-0">
+            <span class="step-num-badge mb-3">01</span>
+            <h3 class="h5 mb-2">Pre-Procedure Readiness</h3>
+            <p class="small text-muted-custom mb-0">Clear medical screening, medication checklists, and nutrition guidance ahead of your date.</p>
+          </div>
+          <div class="col-md-4 editorial-open-col">
+            <span class="step-num-badge mb-3">02</span>
+            <h3 class="h5 mb-2">Calm Clinical Comfort</h3>
+            <p class="small text-muted-custom mb-0">Private arrival, attentive nursing staff, and sunlit recovery suites.</p>
+          </div>
+          <div class="col-md-4 editorial-open-col">
+            <span class="step-num-badge mb-3">03</span>
+            <h3 class="h5 mb-2">Scheduled Follow-Up</h3>
+            <p class="small text-muted-custom mb-0">Regular surgeon reviews and barrier-care support throughout healing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION 05: DIAGNOSTIC TECHNOLOGY LENS & PRECISION DRAWER -->
+    <section class="section-pad bg-surface">
+      <div class="container" id="techDrawerShowcase">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5 reveal-left">
+            <div class="tech-lens-wrap">
+              <div class="tech-lens-ring" aria-hidden="true"></div>
+              <div class="tech-lens-photo">
+                <img src="assets/images/68.jpg" loading="lazy" alt="Sunlit 3D facial diagnostic imaging studio">
+              </div>
+              <div class="hero-floating-badge">
+                <span class="small fw-semibold text-gold" id="techActiveTag">3D Anatomical Mapping</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7 reveal-right">
+            <span class="eyebrow">Clinical Technology</span>
+            <h2 class="display-5 mb-3">Precision Diagnostics &amp; Comfort Standards</h2>
+            <p class="text-muted-custom mb-4">
+              Every surgical and non-surgical procedure is supported by calibrated diagnostic imaging and gentle comfort protocols.
+            </p>
+
+            <div class="tech-drawer-list">
+              <div class="tech-drawer-item">
+                <button type="button" class="tech-drawer-btn active" data-tag="3D Anatomical Mapping">
+                  <span>01. 3D Facial &amp; Body Proportion Mapping</span>
+                  <i class="bi bi-plus-lg text-gold"></i>
+                </button>
+                <div class="tech-drawer-body">
+                  High-resolution optical imaging helps your specialist evaluate symmetry, skin depth, and proportion before recommending any treatment.
+                </div>
+              </div>
+              <div class="tech-drawer-item">
+                <button type="button" class="tech-drawer-btn" data-tag="Calibrated Laser Platforms">
+                  <span>02. Phototype-Calibrated Laser Systems</span>
+                  <i class="bi bi-plus-lg text-gold"></i>
+                </button>
+                <div class="tech-drawer-body d-none">
+                  Energy-based skin and vascular platforms are adjusted individually to your skin phototype for gentle, controlled renewal.
+                </div>
+              </div>
+              <div class="tech-drawer-item">
+                <button type="button" class="tech-drawer-btn" data-tag="Comfort-First Recovery">
+                  <span>03. Comfort-First Anesthesia &amp; Recovery</span>
+                  <i class="bi bi-plus-lg text-gold"></i>
+                </button>
+                <div class="tech-drawer-body d-none">
+                  Dedicated anesthesia monitoring, cooling support, and LED recovery therapy minimize post-procedure downtime.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL SECTION: PRIVATE CONSULTATION CTA -->
+    <section class="section-pad-sm section-ivory">
+      <div class="container">
+        <div class="cta-banner-section p-4 p-lg-5 reveal">
+          <img src="assets/images/50.jpg" loading="lazy" alt="Aurelia Aesthetic Clinic sunlit lobby" class="cta-banner-bg">
+          <div class="cta-banner-overlay"></div>
+          <div class="position-relative text-white mx-auto text-center" style="max-width: 640px; z-index: 2;">
+            <span class="eyebrow justify-content-center text-gold">Private Appointments</span>
+            <h2 class="display-5 text-white mb-3">Unsure Which Procedure Fits Your Goals?</h2>
+            <p class="text-white-50 mb-4">Meet privately with a qualified specialist for an individualized assessment.</p>
+            <a href="contact.html" class="btn-gold" data-i18n="bookConsult">Book a Consultation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4">
+          <div class="brand-mark mb-3">
+            <span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4C19.5 9.5 20.5 14.5 16 21C11.5 14.5 12.5 9.5 16 4Z"/><path d="M16 21C11.5 18 7.5 14 7 9.5C10.5 11 13.5 14 16 21Z"/><path d="M16 21C20.5 18 24.5 14 25 9.5C21.5 11 18.5 14 16 21Z"/><path d="M8 25.5C10.5 23.8 13.2 23 16 23C18.8 23 21.5 23.8 24 25.5"/><circle cx="16" cy="27" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+            <span class="brand-text-wrap">
+              <span class="brand-name text-white" data-i18n="brandName">Aurelia</span>
+              <span class="brand-sub" data-i18n="brandSub">Aesthetic Clinic</span>
+            </span>
+          </div>
+          <p class="small text-white-50 mb-3" data-i18n="footerDesc">A sanctuary of modern aesthetic surgery and personalized clinical care, uniting medical precision with natural harmony.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#" class="footer-social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4 class="h6 text-gold mb-3" data-i18n="footerQuick">Quick Links</h4>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="index.html" data-i18n="navHome1">Home 1</a></li>
+            <li><a href="home-2.html" data-i18n="navHome2">Home 2</a></li>
+            <li><a href="about.html" data-i18n="navAbout">About</a></li>
+            <li><a href="surgeons.html" data-i18n="navSurgeons">Surgeons</a></li>
+            <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4 class="h6 text-gold mb-3" data-i18n="footerProc">Procedures</h4>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="procedure-details.html?procedure=rhinoplasty" data-en="Rhinoplasty" data-ar="تجميل الأنف">Rhinoplasty</a></li>
+            <li><a href="procedure-details.html?procedure=facelift" data-en="Facelift" data-ar="شد الوجه">Facelift</a></li>
+            <li><a href="procedure-details.html?procedure=body-contouring" data-en="Body Contouring" data-ar="نحت القوام">Body Contouring</a></li>
+            <li><a href="procedure-details.html?procedure=skin-treatments" data-en="Skin Treatments" data-ar="علاجات البشرة">Skin Treatments</a></li>
+            <li><a href="procedure-details.html?procedure=hair-restoration" data-en="Hair Restoration" data-ar="زراعة الشعر">Hair Restoration</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h4 class="h6 text-gold mb-3" data-i18n="footerContact">Clinic Contact</h4>
+          <ul class="list-unstyled small d-grid gap-2 text-white-50">
+            <li><i class="bi bi-geo-alt text-gold me-2"></i><span data-i18n="footerAddress">Al Wasl Boulevard, Villa 400, Jumeirah</span></li>
+            <li><i class="bi bi-telephone text-gold me-2"></i><span data-i18n="footerPhone">+971 4 388 4500</span></li>
+            <li><i class="bi bi-envelope text-gold me-2"></i><span data-i18n="footerEmail">concierge@aureliaaesthetics.com</span></li>
+            <li><i class="bi bi-clock text-gold me-2"></i><span data-i18n="footerHours">Mon – Sat: 09:00 – 20:00</span></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 small text-white-50 pt-2">
+        <span data-i18n="footerCopy">© 2026 Aurelia Aesthetic Clinic. All rights reserved. Informational content only; clinical suitability requires medical assessment.</span>
+        <div class="d-flex gap-3">
+          <a href="contact.html" data-i18n="footerPrivacy">Privacy Policy</a>
+          <a href="contact.html" data-i18n="footerTerms">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurelia Aesthetic Clinic | Editorial Luxury Experience (Home 2)</title>
+  <meta name="description" content="Discover the editorial luxury experience of Aurelia Aesthetic Clinic: circular treatment orbit, floating surgeon showcase, and private clinical suites.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231B2D4B' stroke='%23D4A853' stroke-width='1.5'/%3E%3Cpath d='M16 5C19.2 10 20 14.5 16 20.5C12 14.5 12.8 10 16 5Z' fill='none' stroke='%23D4A853' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M16 20.5C12 17.8 8.5 14 8 10C11.2 11.3 13.8 14.2 16 20.5Z' fill='none' stroke='%23D4A853' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M16 20.5C20 17.8 23.5 14 24 10C20.8 11.3 18.2 14.2 16 20.5Z' fill='none' stroke='%23D4A853' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='25' r='1.3' fill='%23D4A853'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- GLOBAL STICKY HEADER -->
+  <header class="site-header">
+    <div class="container h-100 d-flex align-items-center justify-content-between gap-3">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4C19.5 9.5 20.5 14.5 16 21C11.5 14.5 12.5 9.5 16 4Z"/><path d="M16 21C11.5 18 7.5 14 7 9.5C10.5 11 13.5 14 16 21Z"/><path d="M16 21C20.5 18 24.5 14 25 9.5C21.5 11 18.5 14 16 21Z"/><path d="M8 25.5C10.5 23.8 13.2 23 16 23C18.8 23 21.5 23.8 24 25.5"/><circle cx="16" cy="27" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+        <span class="brand-text-wrap">
+          <span class="brand-name" data-i18n="brandName">Aurelia</span>
+          <span class="brand-sub" data-i18n="brandSub">Aesthetic Clinic</span>
+        </span>
+      </a>
+
+      <nav class="d-none d-xl-block" aria-label="Primary Navigation">
+        <ul class="desktop-nav">
+          <li><a href="index.html" class="nav-link-item" data-i18n="navHome1">Home 1</a></li>
+          <li><a href="home-2.html" class="nav-link-item" data-i18n="navHome2">Home 2</a></li>
+          <li><a href="about.html" class="nav-link-item" data-i18n="navAbout">About</a></li>
+          <li><a href="procedures.html" class="nav-link-item" data-i18n="navProcedures">Procedures</a></li>
+          <li><a href="surgeons.html" class="nav-link-item" data-i18n="navSurgeons">Surgeons</a></li>
+          
+          <li><a href="contact.html" class="nav-link-item" data-i18n="navContact">Contact</a></li>
+          <li><a href="patient-portal.html?view=dashboard" class="nav-link-item" data-i18n="navDashboard">Dashboard</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-control-btn d-none d-xl-inline-flex" data-dir-toggle aria-label="Switch Text Direction">
+          <i class="bi bi-arrow-left-right"></i><span>RTL</span>
+        </button>
+        <button type="button" class="icon-control-btn d-none d-xl-inline-flex" data-theme-toggle aria-label="Toggle Light/Dark Theme">
+          <i class="bi bi-moon-stars"></i><span class="theme-label">Dark</span>
+        </button>
+        <a href="patient-portal.html?view=login" class="btn-luxury d-none d-xl-inline-flex py-2 px-3" data-i18n="navLogin">Login</a>
+        <button type="button" id="mobileMenuOpen" class="icon-control-btn d-xl-none" aria-label="Open Menu">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileBackdrop" class="mobile-backdrop"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div>
+      <div class="d-flex align-items-center justify-content-between pb-3 border-bottom">
+        <span class="brand-name" data-i18n="brandName">Aurelia</span>
+        <button type="button" id="mobileMenuClose" class="icon-control-btn" aria-label="Close Menu"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" data-i18n="navHome1">Home 1</a></li>
+        <li><a href="home-2.html" data-i18n="navHome2">Home 2</a></li>
+        <li><a href="about.html" data-i18n="navAbout">About</a></li>
+        <li><a href="procedures.html" data-i18n="navProcedures">Procedures</a></li>
+        <li><a href="surgeons.html" data-i18n="navSurgeons">Surgeons</a></li>
+        
+        <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+        <li><a href="patient-portal.html?view=dashboard" data-i18n="navDashboard">Dashboard</a></li>
+      </ul>
+    </div>
+    <div class="d-grid gap-2 pt-3 border-top">
+      <div class="d-flex gap-2">
+        <button type="button" class="icon-control-btn flex-fill" data-dir-toggle><i class="bi bi-arrow-left-right"></i><span>RTL</span></button>
+        <button type="button" class="icon-control-btn flex-fill" data-theme-toggle><i class="bi bi-moon-stars"></i><span class="theme-label">Dark</span></button>
+      </div>
+      <a href="patient-portal.html?view=login" class="btn-luxury text-center" data-i18n="navLogin">Login</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- SECTION 01: LUXURY EDITORIAL HERO (FULL-BLEED BG + CENTERED) -->
+    <section class="hero-home2">
+      <img src="assets/images/3.jpg" alt="Sunlit luxury aesthetic clinic suite" class="hero-home2-bg">
+      <div class="hero-home2-overlay" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-home2-content reveal">
+          <span class="eyebrow justify-content-center" data-i18n="h2Eyebrow">Editorial Aesthetic Care</span>
+          <h1 class="display-2 fw-semibold mb-4">Confidence Begins <em class="text-gold fst-italic">With You.</em></h1>
+          <p class="lead text-muted-custom mb-4 mx-auto" style="max-width: 620px;" data-i18n="h2Sub">
+            Refined surgical artistry and non-invasive skin science tailored to your natural proportions and personal goals.
+          </p>
+          <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="#orbit-expertise" class="btn-luxury">
+              <span data-i18n="h2Cta1">Discover Our Treatments</span>
+              <i class="bi bi-arrow-down-right icon-directional"></i>
+            </a>
+            <a href="contact.html" class="btn-luxury-outline" data-i18n="h2Cta2">Book a Private Consultation</a>
+          </div>
+          <a href="#orbit-expertise" class="scroll-indicator justify-content-center mt-4">
+            <i class="bi bi-arrow-down-circle text-gold"></i>
+            <span data-i18n="scrollDown">Scroll to Explore</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: FEATURED EXPERTISE — CIRCULAR ORBIT -->
+    <section id="orbit-expertise" class="section-pad section-ivory">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 orbit-detail-col reveal">
+            <div class="orbit-stage" id="orbitStage">
+              <div class="orbit-ring"></div>
+              <div class="orbit-center-photo">
+                <img id="orbitCenterImg" src="assets/images/26.jpg" alt="Selected aesthetic procedure preview">
+              </div>
+              <button type="button" class="orbit-node orbit-pos-1 active" data-proc="rhinoplasty" aria-label="Rhinoplasty">
+                <img src="assets/images/26.jpg" loading="lazy" alt="Rhinoplasty">
+              </button>
+              <button type="button" class="orbit-node orbit-pos-2" data-proc="facelift" aria-label="Facelift">
+                <img src="assets/images/25.jpg" loading="lazy" alt="Facelift">
+              </button>
+              <button type="button" class="orbit-node orbit-pos-3" data-proc="eyelid-surgery" aria-label="Eyelid Surgery">
+                <img src="assets/images/57.jpg" loading="lazy" alt="Eyelid Surgery">
+              </button>
+              <button type="button" class="orbit-node orbit-pos-4" data-proc="liposuction" aria-label="Liposuction">
+                <img src="assets/images/55.jpg" loading="lazy" alt="Liposuction">
+              </button>
+              <button type="button" class="orbit-node orbit-pos-5" data-proc="body-contouring" aria-label="Body Contouring">
+                <img src="assets/images/54.jpg" loading="lazy" alt="Body Contouring">
+              </button>
+              <button type="button" class="orbit-node orbit-pos-6" data-proc="facial-rejuvenation" aria-label="Facial Rejuvenation">
+                <img src="assets/images/17.jpg" loading="lazy" alt="Facial Rejuvenation">
+              </button>
+            </div>
+          </div>
+
+          <div class="col-lg-6 orbit-detail-col reveal">
+            <span class="eyebrow" data-en="Interactive Expertise Orbit" data-ar="مدار التخصصات التجميلية">Interactive Expertise Orbit</span>
+            <span class="d-block small text-gold fw-semibold mb-1" id="orbitCategory">Facial Procedures</span>
+            <h2 class="display-5 mb-3" id="orbitTitle">Rhinoplasty</h2>
+            <p class="lead text-muted-custom mb-4" id="orbitDesc">Refining nasal proportions to harmonize with your natural facial structure and breathing comfort.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a id="orbitLink" href="procedure-details.html?procedure=rhinoplasty" class="btn-luxury">
+                <span data-i18n="exploreDetails">Explore Details</span>
+                <i class="bi bi-arrow-right icon-directional"></i>
+              </a>
+              <a href="procedures.html" class="btn-luxury-outline" data-i18n="exploreProcedures">Explore Procedures</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: THE ART OF AESTHETIC CARE -->
+    <section class="section-pad bg-surface">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 orbit-detail-col reveal">
+            <span class="eyebrow" data-en="Our Philosophy" data-ar="فلسفتنا">Our Philosophy</span>
+            <h2 class="display-5 mb-4" data-en="The Art of Subtle, Balanced Aesthetic Care" data-ar="فن العناية التجميلية المتوازنة واللطيفة">The Art of Subtle, Balanced Aesthetic Care</h2>
+            <p class="text-muted-custom mb-4" data-en="True luxury in aesthetic medicine is restraint, anatomical respect, and results that look effortlessly like you—only more rested and confident." data-ar="تتجلى الفخامة الحقيقية في الطب التجميلي في التوازن واحترام التشريح الطبيعي لتحقيق نتائج تبدو طبيعية ومشرقة.">
+              True luxury in aesthetic medicine is restraint, anatomical respect, and results that look effortlessly like you—only more rested and confident.
+            </p>
+            <ul class="list-unstyled d-grid gap-2 mb-4">
+              <li class="d-flex align-items-center gap-2"><i class="bi bi-check2-circle text-gold"></i><span data-en="Individualized 1-on-1 medical assessment" data-ar="تقييم طبي فردي وشخصي">Individualized 1-on-1 medical assessment</span></li>
+              <li class="d-flex align-items-center gap-2"><i class="bi bi-check2-circle text-gold"></i><span data-en="Discreet private arrival and recovery lounges" data-ar="أجنحة وصول وتعافٍ خاصة وهادئة">Discreet private arrival and recovery lounges</span></li>
+              <li class="d-flex align-items-center gap-2"><i class="bi bi-check2-circle text-gold"></i><span data-en="Evidence-aligned safety and follow-up protocols" data-ar="بروتوكولات سلامة ومتابعة دقيقة">Evidence-aligned safety and follow-up protocols</span></li>
+            </ul>
+            <a href="about.html" class="btn-luxury-outline">
+              <span data-en="Explore Our Approach" data-ar="اكتشف نهجنا الطبي">Explore Our Approach</span>
+              <i class="bi bi-arrow-right icon-directional"></i>
+            </a>
+          </div>
+          <div class="col-lg-6 orbit-detail-col reveal">
+            <div class="position-relative">
+              <img src="assets/images/34.jpg" loading="lazy" alt="Bright private consultation in sunlit room" class="w-100 shadow-lg" style="border-radius: 36px 140px 36px 36px; aspect-ratio: 4/3; object-fit: cover;">
+              <div class="hero-floating-badge">
+                <span class="small fw-semibold text-gold" data-en="Tailored Precision" data-ar="دقة مصممة لك">Tailored Precision</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: MEET YOUR SURGEON — FLOATING PORTRAIT SHOWCASE -->
+    <section class="section-pad section-ivory">
+      <div class="container" id="floatingSurgeonShowcase">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 orbit-detail-col reveal">
+            <div class="floating-portraits-wrap">
+              <div class="featured-surgeon-frame">
+                <img id="featuredSurgeonImg" src="assets/images/36.jpg" loading="lazy" alt="Featured Cosmetic Surgeon">
+              </div>
+              <div class="supporting-portraits-col">
+                <button type="button" class="supporting-portrait-btn active"
+                        data-img="assets/images/36.jpg"
+                        data-name-en="Dr. Julian Vance" data-name-ar="د. جوليان فانس"
+                        data-role-en="Lead Facial Plastic Surgeon" data-role-ar="كبير جراحي تجميل الوجه"
+                        data-bio-en="Focused on natural rhinoplasty, facial harmony, and unhurried patient-centered consultations."
+                        data-bio-ar="متخصص في تجميل الأنف الطبيعي وتناغم الوجه مع استشارات متأنية تركز على المريض.">
+                  <img src="assets/images/36.jpg" loading="lazy" alt="Dr. Julian Vance">
+                </button>
+                <button type="button" class="supporting-portrait-btn"
+                        data-img="assets/images/23.jpg"
+                        data-name-en="Dr. Tariq Haddad" data-name-ar="د. طارق حداد"
+                        data-role-en="Body Contouring Specialist" data-role-ar="أخصائي نحت وتنسيق القوام"
+                        data-bio-en="Dedicated to balanced body sculpting, proportion planning, and structured post-operative care."
+                        data-bio-ar="مختص في نحت القوام المتوازن وتخطيط الأبعاد والرعاية المنظمة بعد الجراحة.">
+                  <img src="assets/images/23.jpg" loading="lazy" alt="Dr. Tariq Haddad">
+                </button>
+                <button type="button" class="supporting-portrait-btn"
+                        data-img="assets/images/49.jpg"
+                        data-name-en="Dr. Nadia Al-Mansoor" data-name-ar="د. نادية المنصور"
+                        data-role-en="Aesthetic Skin &amp; Laser Specialist" data-role-ar="أخصائية البشرة والليزر الطبي"
+                        data-bio-en="Specializing in non-surgical facial rejuvenation, medical lasers, and long-term skin vitality."
+                        data-bio-ar="متخصصة في تجديد شباب الوجه غير الجراحي والليزر الطبي وصحة البشرة.">
+                  <img src="assets/images/49.jpg" loading="lazy" alt="Dr. Nadia Al-Mansoor">
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 orbit-detail-col reveal">
+            <span class="eyebrow" data-en="Meet Your Surgeon" data-ar="تعرّف على طبيبك">Meet Your Surgeon</span>
+            <div class="small text-gold fw-semibold mb-1" id="featuredSurgeonRole">Lead Facial Plastic Surgeon</div>
+            <h2 class="display-5 mb-3" id="featuredSurgeonName">Dr. Julian Vance</h2>
+            <p class="lead text-muted-custom mb-4" id="featuredSurgeonBio">Focused on natural rhinoplasty, facial harmony, and unhurried patient-centered consultations.</p>
+            <a href="surgeons.html" class="btn-luxury">
+              <span data-i18n="viewProfile">View Profile</span>
+              <i class="bi bi-arrow-right icon-directional"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: PATIENT JOURNEY — INTERACTIVE ARCH & STEP RIBBON -->
+    <section class="section-pad bg-surface">
+      <div class="container" id="carePathwayShowcase">
+        <div class="text-center mx-auto section-header-wrap reveal" style="max-width: 640px;">
+          <span class="eyebrow justify-content-center" data-en="Care Pathway" data-ar="مسار الرعاية">Care Pathway</span>
+          <h2 class="display-5 mb-2" data-en="From First Conversation to Confident Recovery" data-ar="من الحوار الأول إلى التعافي الواثق">From First Conversation to Confident Recovery</h2>
+        </div>
+
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5 reveal">
+            <div class="pathway-preview-frame mx-auto">
+              <img id="pathwayPreviewImg" src="assets/images/6.jpg" loading="lazy" alt="Patient Care Pathway Preview">
+              <div class="mag-tile-overlay p-4">
+                <span class="spotlight-badge-pill mb-2" id="pathwayPreviewBadge">Step 01</span>
+                <div class="h5 text-white mb-0" id="pathwayPreviewCaption">Private conversation in complete comfort</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7 reveal">
+            <div class="pathway-step-list">
+              <button type="button" class="pathway-step-row active" data-img="assets/images/6.jpg" data-step="Step 01" data-caption="Private conversation in complete comfort">
+                <span class="step-num-badge flex-shrink-0">01</span>
+                <div>
+                  <h3 class="h5 mb-1" data-en="Initial Consultation" data-ar="الاستشارة الأولية">Initial Consultation</h3>
+                  <p class="small text-muted-custom mb-0" data-en="Listening to your expectations in complete privacy." data-ar="الاستماع إلى تطلعاتك بخصوصية تامة.">Listening to your expectations in complete privacy.</p>
+                </div>
+              </button>
+              <button type="button" class="pathway-step-row" data-img="assets/images/18.jpg" data-step="Step 02" data-caption="Detailed anatomical &amp; clinical safety review">
+                <span class="step-num-badge flex-shrink-0">02</span>
+                <div>
+                  <h3 class="h5 mb-1" data-en="Medical Assessment" data-ar="التقييم الطبي">Medical Assessment</h3>
+                  <p class="small text-muted-custom mb-0" data-en="Detailed anatomical and clinical safety review." data-ar="فحص تشريحي وسريري دقيق للسلامة.">Detailed anatomical and clinical safety review.</p>
+                </div>
+              </button>
+              <button type="button" class="pathway-step-row" data-img="assets/images/10.jpg" data-step="Step 03" data-caption="Bespoke options tailored to your proportions">
+                <span class="step-num-badge flex-shrink-0">03</span>
+                <div>
+                  <h3 class="h5 mb-1" data-en="Treatment Planning" data-ar="تخطيط العلاج">Treatment Planning</h3>
+                  <p class="small text-muted-custom mb-0" data-en="Clear options tailored to your proportions." data-ar="خيارات واضحة مصممة لتناسب ملامحك.">Clear options tailored to your proportions.</p>
+                </div>
+              </button>
+              <button type="button" class="pathway-step-row" data-img="assets/images/12.jpg" data-step="Step 04" data-caption="Calm, accredited clinical execution">
+                <span class="step-num-badge flex-shrink-0">04</span>
+                <div>
+                  <h3 class="h5 mb-1" data-en="Procedure" data-ar="الإجراء الطبي">Procedure</h3>
+                  <p class="small text-muted-custom mb-0" data-en="Calm, accredited clinical execution." data-ar="تنفيذ طبي هادئ وفق أعلى المعايير.">Calm, accredited clinical execution.</p>
+                </div>
+              </button>
+              <button type="button" class="pathway-step-row" data-img="assets/images/41.jpg" data-step="Step 05" data-caption="Attentive follow-up &amp; serene recovery">
+                <span class="step-num-badge flex-shrink-0">05</span>
+                <div>
+                  <h3 class="h5 mb-1" data-en="Recovery" data-ar="التعافي والمتابعة">Recovery</h3>
+                  <p class="small text-muted-custom mb-0" data-en="Attentive follow-up and comfort guidance." data-ar="متابعة مستمرة وإرشادات للراحة.">Attentive follow-up and comfort guidance.</p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: CLINIC EXPERIENCE — MAGAZINE TILES + LIGHTBOX -->
+    <section class="section-pad section-ivory">
+      <div class="container">
+        <div class="text-center mx-auto section-header-wrap reveal" style="max-width: 640px;">
+          <span class="eyebrow justify-content-center" data-en="Clinic Sanctuary" data-ar="أجواء العيادة">Clinic Sanctuary</span>
+          <h2 class="display-5 mb-2" data-en="Inside Aurelia Aesthetic Clinic" data-ar="جولة داخل عيادة أوريليا">Inside Aurelia Aesthetic Clinic</h2>
+          <p class="text-muted-custom mb-0" data-en="Click any space to view in full detail." data-ar="اضغط على أي صورة لعرضها بالحجم الكامل.">Click any space to view in full detail.</p>
+        </div>
+
+        <div class="magazine-tiles-grid reveal">
+          <div class="mag-tile mag-span-6" role="button" tabindex="0" data-lightbox-img="assets/images/1.jpg" data-cap-en="Bright Marble Reception Lounge" data-cap-ar="صالة الاستقبال الرخامية المشرقة">
+            <img src="assets/images/1.jpg" loading="lazy" alt="Bright clinic reception lounge">
+            <div class="mag-tile-overlay"><span class="fw-semibold" data-en="Reception Lounge" data-ar="صالة الاستقبال">Reception Lounge</span></div>
+          </div>
+          <div class="mag-tile mag-span-6" role="button" tabindex="0" data-lightbox-img="assets/images/66.jpg" data-cap-en="Private Consultation &amp; Planning Suite" data-cap-ar="جناح الاستشارة والتخطيط الخاص">
+            <img src="assets/images/66.jpg" loading="lazy" alt="Sunlit private consultation suite with cream armchairs and marble table">
+            <div class="mag-tile-overlay"><span class="fw-semibold" data-en="Consultation Suite" data-ar="جناح الاستشارة">Consultation Suite</span></div>
+          </div>
+          <div class="mag-tile mag-span-4" role="button" tabindex="0" data-lightbox-img="assets/images/67.jpg" data-cap-en="Minimalist Arrival Atrium" data-cap-ar="بهو الوصول الهادئ">
+            <img src="assets/images/67.jpg" loading="lazy" alt="Bright minimalist clinic arrival atrium with marble and olive tree">
+            <div class="mag-tile-overlay"><span class="fw-semibold" data-en="Arrival Atrium" data-ar="بهو الوصول">Arrival Atrium</span></div>
+          </div>
+          <div class="mag-tile mag-span-4" role="button" tabindex="0" data-lightbox-img="assets/images/4.jpg" data-cap-en="Evening Aesthetic Treatment Room" data-cap-ar="غرفة العلاج التجميلي الهادئة">
+            <img src="assets/images/4.jpg" loading="lazy" alt="Aesthetic treatment room">
+            <div class="mag-tile-overlay"><span class="fw-semibold" data-en="Treatment Suite" data-ar="جناح العلاج">Treatment Suite</span></div>
+          </div>
+          <div class="mag-tile mag-span-4" role="button" tabindex="0" data-lightbox-img="assets/images/33.jpg" data-cap-en="Modern Surgical Suite" data-cap-ar="غرفة العمليات الحديثة">
+            <img src="assets/images/33.jpg" loading="lazy" alt="Modern surgical suite">
+            <div class="mag-tile-overlay"><span class="fw-semibold" data-en="Surgical Suite" data-ar="غرفة العمليات">Surgical Suite</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: TREATMENT SPOTLIGHT — FULL-WIDTH SCROLLING STRIP -->
+    <section class="section-pad bg-surface">
+      <div class="container" data-carousel data-single-slide="true" data-autoplay="true" data-infinite="true">
+        <div class="d-flex align-items-end justify-content-between mb-4 reveal">
+          <div>
+            <span class="eyebrow" data-en="Treatment Spotlight" data-ar="أبرز العلاجات">Treatment Spotlight</span>
+            <h2 class="display-5 mb-0" data-en="Precision Diagnostics &amp; Care" data-ar="التشخيص الدقيق والرعاية">Precision Diagnostics &amp; Care</h2>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="carousel-arrow-btn" data-carousel-prev aria-label="Previous Spotlight"><i class="bi bi-chevron-left icon-directional"></i></button>
+            <button type="button" class="carousel-arrow-btn" data-carousel-next aria-label="Next Spotlight"><i class="bi bi-chevron-right icon-directional"></i></button>
+          </div>
+        </div>
+
+        <div class="carousel-viewport">
+          <div class="carousel-track">
+            <div class="carousel-slide spotlight-strip-slide">
+              <img src="assets/images/7.jpg" loading="lazy" alt="3D facial consultation">
+              <div class="mag-tile-overlay p-4">
+                <h3 class="h4 text-white" data-en="3D Facial Proportion Planning" data-ar="تخطيط الأبعاد ثلاثي الأبعاد للوجه">3D Facial Proportion Planning</h3>
+                <p class="small text-white-50 mb-0" data-en="Collaborative visual assessment during consultation." data-ar="تقييم بصري تشاركي خلال الاستشارة.">Collaborative visual assessment during consultation.</p>
+              </div>
+            </div>
+            <div class="carousel-slide spotlight-strip-slide">
+              <img src="assets/images/20.jpg" loading="lazy" alt="Detailed facial examination">
+              <div class="mag-tile-overlay p-4">
+                <h3 class="h4 text-white" data-en="Mirror-Guided Aesthetic Evaluation" data-ar="تقييم تجميلي دقيق بالمرآة">Mirror-Guided Aesthetic Evaluation</h3>
+                <p class="small text-white-50 mb-0" data-en="Clear communication of realistic goals." data-ar="تواصل واضح حول الأهداف الواقعية.">Clear communication of realistic goals.</p>
+              </div>
+            </div>
+            <div class="carousel-slide spotlight-strip-slide">
+              <img src="assets/images/45.jpg" loading="lazy" alt="Sterile facial preparation">
+              <div class="mag-tile-overlay p-4">
+                <h3 class="h4 text-white" data-en="Gentle Pre-Procedure Comfort" data-ar="راحة ولطف ما قبل الإجراء">Gentle Pre-Procedure Comfort</h3>
+                <p class="small text-white-50 mb-0" data-en="Attentive clinical preparation in calm suites." data-ar="تحضير طبي متأنٍ في أجنحة هادئة.">Attentive clinical preparation in calm suites.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-dots"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 08: PATIENT CONFIDENCE -->
+    <section class="section-pad section-ivory">
+      <div class="container">
+        <div class="p-4 p-lg-5 rounded-4 bg-surface border shadow-sm reveal">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-5">
+              <img src="assets/images/46.jpg" loading="lazy" alt="Doctor visiting smiling patient in bright recovery suite" class="w-100 rounded-4" style="aspect-ratio:4/3;object-fit:cover;">
+            </div>
+            <div class="col-lg-7">
+              <span class="eyebrow" data-en="Patient Confidence" data-ar="ثقة المراجعين">Patient Confidence</span>
+              <blockquote class="fs-4 font-display mb-3" data-en="“Every detail of my visit—from the serene morning light in the recovery suite to the doctor’s reassuring follow-up—felt deeply personal and unhurried.”" data-ar="«كل تفصيل في زيارتي—من الإضاءة الصباحية الهادئة في جناح التعافي إلى متابعة الطبيب المطمئنة—كان شخصياً ومريحاً للغاية.»">
+                “Every detail of my visit—from the serene morning light in the recovery suite to the doctor’s reassuring follow-up—felt deeply personal and unhurried.”
+              </blockquote>
+              <div class="fw-semibold text-gold" data-en="Approved Patient Experience" data-ar="تجربة مراجعة معتمدة">Approved Patient Experience</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 09: PRIVATE CONSULTATION CTA -->
+    <section class="section-pad-sm bg-surface">
+      <div class="container">
+        <div class="cta-banner-section p-4 p-lg-5 reveal">
+          <img src="assets/images/3.jpg" loading="lazy" alt="Luxury aesthetic suite" class="cta-banner-bg">
+          <div class="cta-banner-overlay"></div>
+          <div class="position-relative text-white mx-auto text-center" style="max-width: 680px; z-index: 2;">
+            <span class="eyebrow justify-content-center text-gold" data-en="Begin Your Journey" data-ar="ابدأ رحلتك">Begin Your Journey</span>
+            <h2 class="display-5 text-white mb-3" data-en="Discover the Confidence of Personalized Care." data-ar="اكتشف ثقة الرعاية الطبية الشخصية.">Discover the Confidence of Personalized Care.</h2>
+            <p class="text-white-50 mb-4" data-en="Arrange a private consultation with our specialists to discuss your goals." data-ar="رتب استشارة خاصة مع أطبائنا لمناقشة أهدافك.">Arrange a private consultation with our specialists to discuss your goals.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+              <a href="contact.html" class="btn-gold" data-i18n="bookConsult">Book a Consultation</a>
+              <a href="contact.html" class="btn-luxury-outline text-white border-white" data-i18n="contactClinic">Contact Our Clinic</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ACCESSIBLE LIGHTBOX MODAL -->
+  <div class="modal fade" id="clinicLightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content bg-surface border-0 rounded-4 overflow-hidden">
+        <div class="modal-header border-0">
+          <h5 class="modal-title" id="lightboxCaption">Clinic Space</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0">
+          <img id="lightboxImg" src="assets/images/1.jpg" alt="Clinic interior preview" class="w-100">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4">
+          <div class="brand-mark mb-3">
+            <span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4C19.5 9.5 20.5 14.5 16 21C11.5 14.5 12.5 9.5 16 4Z"/><path d="M16 21C11.5 18 7.5 14 7 9.5C10.5 11 13.5 14 16 21Z"/><path d="M16 21C20.5 18 24.5 14 25 9.5C21.5 11 18.5 14 16 21Z"/><path d="M8 25.5C10.5 23.8 13.2 23 16 23C18.8 23 21.5 23.8 24 25.5"/><circle cx="16" cy="27" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+            <span class="brand-text-wrap">
+              <span class="brand-name text-white" data-i18n="brandName">Aurelia</span>
+              <span class="brand-sub" data-i18n="brandSub">Aesthetic Clinic</span>
+            </span>
+          </div>
+          <p class="small text-white-50 mb-3" data-i18n="footerDesc">A sanctuary of modern aesthetic surgery and personalized clinical care, uniting medical precision with natural harmony.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#" class="footer-social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4 class="h6 text-gold mb-3" data-i18n="footerQuick">Quick Links</h4>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="index.html" data-i18n="navHome1">Home 1</a></li>
+            <li><a href="home-2.html" data-i18n="navHome2">Home 2</a></li>
+            <li><a href="about.html" data-i18n="navAbout">About</a></li>
+            <li><a href="surgeons.html" data-i18n="navSurgeons">Surgeons</a></li>
+            <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4 class="h6 text-gold mb-3" data-i18n="footerProc">Procedures</h4>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="procedure-details.html?procedure=rhinoplasty" data-en="Rhinoplasty" data-ar="تجميل الأنف">Rhinoplasty</a></li>
+            <li><a href="procedure-details.html?procedure=facelift" data-en="Facelift" data-ar="شد الوجه">Facelift</a></li>
+            <li><a href="procedure-details.html?procedure=body-contouring" data-en="Body Contouring" data-ar="نحت القوام">Body Contouring</a></li>
+            <li><a href="procedure-details.html?procedure=skin-treatments" data-en="Skin Treatments" data-ar="علاجات البشرة">Skin Treatments</a></li>
+            <li><a href="procedure-details.html?procedure=hair-restoration" data-en="Hair Restoration" data-ar="زراعة الشعر">Hair Restoration</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h4 class="h6 text-gold mb-3" data-i18n="footerContact">Clinic Contact</h4>
+          <ul class="list-unstyled small d-grid gap-2 text-white-50">
+            <li><i class="bi bi-geo-alt text-gold me-2"></i><span data-i18n="footerAddress">Al Wasl Boulevard, Villa 400, Jumeirah</span></li>
+            <li><i class="bi bi-telephone text-gold me-2"></i><span data-i18n="footerPhone">+971 4 388 4500</span></li>
+            <li><i class="bi bi-envelope text-gold me-2"></i><span data-i18n="footerEmail">concierge@aureliaaesthetics.com</span></li>
+            <li><i class="bi bi-clock text-gold me-2"></i><span data-i18n="footerHours">Mon – Sat: 09:00 – 20:00</span></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 small text-white-50 pt-2">
+        <span data-i18n="footerCopy">© 2026 Aurelia Aesthetic Clinic. All rights reserved. Informational content only; clinical suitability requires medical assessment.</span>
+        <div class="d-flex gap-3">
+          <a href="contact.html" data-i18n="footerPrivacy">Privacy Policy</a>
+          <a href="contact.html" data-i18n="footerTerms">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

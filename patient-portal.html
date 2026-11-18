@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Portal | Aurelia Aesthetic Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231B2D4B' stroke='%23D4A853' stroke-width='1.5'/%3E%3Cpath d='M16 5C19.2 10 20 14.5 16 20.5C12 14.5 12.8 10 16 5Z' fill='none' stroke='%23D4A853' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M16 20.5C12 17.8 8.5 14 8 10C11.2 11.3 13.8 14.2 16 20.5Z' fill='none' stroke='%23D4A853' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M16 20.5C20 17.8 23.5 14 24 10C20.8 11.3 18.2 14.2 16 20.5Z' fill='none' stroke='%23D4A853' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='25' r='1.3' fill='%23D4A853'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header d-none">
+    <div class="container h-100 d-flex align-items-center justify-content-between gap-3">
+      <a href="index.html" class="brand-mark"><span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4C19.5 9.5 20.5 14.5 16 21C11.5 14.5 12.5 9.5 16 4Z"/><path d="M16 21C11.5 18 7.5 14 7 9.5C10.5 11 13.5 14 16 21Z"/><path d="M16 21C20.5 18 24.5 14 25 9.5C21.5 11 18.5 14 16 21Z"/><path d="M8 25.5C10.5 23.8 13.2 23 16 23C18.8 23 21.5 23.8 24 25.5"/><circle cx="16" cy="27" r="1.2" fill="currentColor" stroke="none"/></svg></span><span class="brand-text-wrap"><span class="brand-name" data-i18n="brandName">Aurelia</span><span class="brand-sub" data-i18n="brandSub">Aesthetic Clinic</span></span></a>
+      <nav class="d-none d-xl-block" aria-label="Primary Navigation">
+        <ul class="desktop-nav">
+          <li><a href="index.html" class="nav-link-item" data-i18n="navHome1">Home 1</a></li><li><a href="home-2.html" class="nav-link-item" data-i18n="navHome2">Home 2</a></li><li><a href="about.html" class="nav-link-item" data-i18n="navAbout">About</a></li><li><a href="procedures.html" class="nav-link-item" data-i18n="navProcedures">Procedures</a></li><li><a href="surgeons.html" class="nav-link-item" data-i18n="navSurgeons">Surgeons</a></li><li><a href="contact.html" class="nav-link-item" data-i18n="navContact">Contact</a></li><li><a href="patient-portal.html?view=dashboard" class="nav-link-item" data-i18n="navDashboard">Dashboard</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-control-btn d-none d-xl-inline-flex" data-dir-toggle><i class="bi bi-arrow-left-right"></i><span>RTL</span></button>
+        <button type="button" class="icon-control-btn d-none d-xl-inline-flex" data-theme-toggle><i class="bi bi-moon-stars"></i><span class="theme-label">Dark</span></button>
+        <a href="patient-portal.html?view=login" class="btn-luxury d-none d-xl-inline-flex py-2 px-3" data-i18n="navLogin">Login</a>
+        <button type="button" id="mobileMenuOpen" class="icon-control-btn d-xl-none" aria-label="Open Menu"><i class="bi bi-list fs-5"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileBackdrop" class="mobile-backdrop"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div>
+      <div class="d-flex align-items-center justify-content-between pb-3 border-bottom"><span class="brand-name" data-i18n="brandName">Aurelia</span><button type="button" id="mobileMenuClose" class="icon-control-btn" aria-label="Close Menu"><i class="bi bi-x-lg"></i></button></div>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" data-i18n="navHome1">Home 1</a></li><li><a href="home-2.html" data-i18n="navHome2">Home 2</a></li><li><a href="about.html" data-i18n="navAbout">About</a></li><li><a href="procedures.html" data-i18n="navProcedures">Procedures</a></li><li><a href="surgeons.html" data-i18n="navSurgeons">Surgeons</a></li><li><a href="contact.html" data-i18n="navContact">Contact</a></li><li><a href="patient-portal.html?view=dashboard" data-i18n="navDashboard">Dashboard</a></li>
+      </ul>
+    </div>
+    <div class="d-grid gap-2 pt-3 border-top">
+      <div class="d-flex gap-2"><button type="button" class="icon-control-btn flex-fill" data-dir-toggle><i class="bi bi-arrow-left-right"></i><span>RTL</span></button><button type="button" class="icon-control-btn flex-fill" data-theme-toggle><i class="bi bi-moon-stars"></i><span class="theme-label">Dark</span></button></div>
+      <a href="patient-portal.html?view=login" class="btn-luxury text-center" data-i18n="navLogin">Login</a>
+    </div>
+  </aside>
+
+  <main id="portalMainWrap">
+    <!-- STANDALONE AUTH SCREEN (LOGIN & SIGN UP) -->
+    <div id="portalAuthScreen" class="portal-auth-screen">
+      <div class="portal-auth-controls">
+        <button type="button" class="icon-control-btn" data-theme-toggle aria-label="Toggle Light/Dark Theme"><i class="bi bi-moon-stars"></i><span class="theme-label">Dark</span></button>
+        <button type="button" class="icon-control-btn" data-dir-toggle aria-label="Switch Text Direction"><i class="bi bi-arrow-left-right"></i><span>RTL</span></button>
+      </div>
+
+      <!-- LOGIN CARD -->
+      <div id="portalLoginView" class="portal-auth-card">
+        <div class="text-center mb-4">
+          <a href="index.html" class="brand-mark justify-content-center text-start mb-3">
+            <span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4C19.5 9.5 20.5 14.5 16 21C11.5 14.5 12.5 9.5 16 4Z"/><path d="M16 21C11.5 18 7.5 14 7 9.5C10.5 11 13.5 14 16 21Z"/><path d="M16 21C20.5 18 24.5 14 25 9.5C21.5 11 18.5 14 16 21Z"/><path d="M8 25.5C10.5 23.8 13.2 23 16 23C18.8 23 21.5 23.8 24 25.5"/><circle cx="16" cy="27" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+            <span class="brand-text-wrap">
+              <span class="brand-name" data-i18n="brandName">Aurelia</span>
+              <span class="brand-sub" data-i18n="brandSub">Aesthetic Clinic</span>
+            </span>
+          </a>
+          <h1 class="h2 mb-1">Patient Portal</h1>
+          <p class="small text-muted-custom mb-0">Sign in to manage appointments, prescriptions &amp; reports.</p>
+        </div>
+
+        <form id="portalLoginForm" novalidate>
+          <div class="mb-3">
+            <label for="portalPatientId" class="form-label small fw-semibold">Email Address</label>
+            <input id="portalPatientId" type="email" class="form-control form-control-luxury" value="elena.rostova@aureliaaesthetics.com">
+          </div>
+          <div class="mb-3">
+            <label for="portalPasswordInput" class="form-label small fw-semibold">Password</label>
+            <div class="input-group">
+              <input id="portalPasswordInput" type="password" class="form-control form-control-luxury" value="AureliaCare26">
+              <button type="button" class="btn btn-outline-secondary" data-toggle-pass="portalPasswordInput" aria-label="Show or Hide Password"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-4 small">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="portalRemember" checked>
+              <label class="form-check-label" for="portalRemember">Remember me</label>
+            </div>
+            <a href="contact.html" class="text-gold fw-semibold">Forgot Password?</a>
+          </div>
+          <div id="portalLoginError" class="alert alert-danger py-2 small d-none">Please enter your email and password to sign in.</div>
+          <button type="submit" class="btn-luxury w-100 rounded-3 py-2 text-uppercase">Sign In</button>
+        </form>
+
+        <div class="auth-divider">OR</div>
+        <div class="row g-2 mb-4">
+          <div class="col-6"><button type="button" class="auth-social-btn" onclick="document.getElementById('portalLoginForm').requestSubmit()"><i class="bi bi-google text-danger"></i><span>Google</span></button></div>
+          <div class="col-6"><button type="button" class="auth-social-btn" onclick="document.getElementById('portalLoginForm').requestSubmit()"><i class="bi bi-apple"></i><span>Apple</span></button></div>
+        </div>
+        <div class="text-center small text-muted-custom">
+          New patient? <a href="patient-portal.html?view=register" data-auth-switch="register" class="text-gold fw-semibold">Create Patient Account</a>
+        </div>
+      </div>
+
+      <!-- SIGN UP / CREATE PATIENT ACCOUNT CARD -->
+      <div id="portalRegisterView" class="portal-auth-card d-none">
+        <div class="text-center mb-4">
+          <a href="index.html" class="brand-mark justify-content-center text-start mb-3">
+            <span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4C19.5 9.5 20.5 14.5 16 21C11.5 14.5 12.5 9.5 16 4Z"/><path d="M16 21C11.5 18 7.5 14 7 9.5C10.5 11 13.5 14 16 21Z"/><path d="M16 21C20.5 18 24.5 14 25 9.5C21.5 11 18.5 14 16 21Z"/><path d="M8 25.5C10.5 23.8 13.2 23 16 23C18.8 23 21.5 23.8 24 25.5"/><circle cx="16" cy="27" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+            <span class="brand-text-wrap">
+              <span class="brand-name" data-i18n="brandName">Aurelia</span>
+              <span class="brand-sub" data-i18n="brandSub">Aesthetic Clinic</span>
+            </span>
+          </a>
+          <h1 class="h2 mb-1">Create Patient Account</h1>
+          <p class="small text-muted-custom mb-0">Set up your Aurelia Aesthetic Clinic patient portal.</p>
+        </div>
+
+        <form id="portalRegisterForm" novalidate>
+          <div class="mb-3">
+            <label for="regFirstName" class="form-label small fw-semibold">First Name *</label>
+            <input id="regFirstName" type="text" class="form-control form-control-luxury" placeholder="Elena">
+          </div>
+          <div class="mb-3">
+            <label for="regLastName" class="form-label small fw-semibold">Last Name *</label>
+            <input id="regLastName" type="text" class="form-control form-control-luxury" placeholder="Rostova">
+          </div>
+          <div class="mb-3">
+            <label for="regEmail" class="form-label small fw-semibold">Email Address *</label>
+            <input id="regEmail" type="email" class="form-control form-control-luxury" placeholder="elena.rostova@aureliaaesthetics.com">
+          </div>
+          <div class="mb-3">
+            <label for="regPassword" class="form-label small fw-semibold">Password *</label>
+            <div class="input-group">
+              <input id="regPassword" type="password" class="form-control form-control-luxury" placeholder="Minimum 6 characters">
+              <button type="button" class="btn btn-outline-secondary" data-toggle-pass="regPassword" aria-label="Show or Hide Password"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="regConfirmPassword" class="form-label small fw-semibold">Confirm Password *</label>
+            <div class="input-group">
+              <input id="regConfirmPassword" type="password" class="form-control form-control-luxury" placeholder="Re-enter password">
+              <button type="button" class="btn btn-outline-secondary" data-toggle-pass="regConfirmPassword" aria-label="Show or Hide Password"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+          <div class="form-check mb-4 small">
+            <input class="form-check-input" type="checkbox" id="regAgree" checked>
+            <label class="form-check-label text-muted-custom" for="regAgree">I agree to the <a href="contact.html" class="text-gold">Privacy Notice</a> and <a href="contact.html" class="text-gold">Terms of Care</a>.</label>
+          </div>
+          <div id="portalRegisterError" class="alert alert-danger py-2 small d-none">Please complete all required fields, ensure passwords match (min 6 chars), and accept the notice.</div>
+          <button type="submit" class="btn-luxury w-100 rounded-3 py-2 text-uppercase">Create Patient Account</button>
+        </form>
+
+        <div class="auth-divider">OR</div>
+        <div class="row g-2 mb-4">
+          <div class="col-6"><button type="button" class="auth-social-btn" onclick="document.getElementById('portalRegisterForm').requestSubmit()"><i class="bi bi-google text-danger"></i><span>Google</span></button></div>
+          <div class="col-6"><button type="button" class="auth-social-btn" onclick="document.getElementById('portalRegisterForm').requestSubmit()"><i class="bi bi-apple"></i><span>Apple</span></button></div>
+        </div>
+        <div class="text-center small text-muted-custom">
+          Already have an account? <a href="patient-portal.html?view=login" data-auth-switch="login" class="text-gold fw-semibold">Sign In</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO DASHBOARD VIEW (FULL-HEIGHT APP SHELL) -->
+      <div id="portalDashboardView" class="d-none">
+        <div id="portalSidebarBackdrop" class="portal-sidebar-backdrop"></div>
+        <div class="portal-app-shell">
+          <aside id="portalSidebarDrawer" class="portal-sidebar">
+            <div>
+              <div class="d-flex align-items-center justify-content-between mb-4">
+                <a href="index.html" class="brand-mark">
+                  <span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4C19.5 9.5 20.5 14.5 16 21C11.5 14.5 12.5 9.5 16 4Z"/><path d="M16 21C11.5 18 7.5 14 7 9.5C10.5 11 13.5 14 16 21Z"/><path d="M16 21C20.5 18 24.5 14 25 9.5C21.5 11 18.5 14 16 21Z"/><path d="M8 25.5C10.5 23.8 13.2 23 16 23C18.8 23 21.5 23.8 24 25.5"/><circle cx="16" cy="27" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+                  <span class="brand-text-wrap">
+                    <span class="brand-name text-white">Aurelia Portal</span>
+                    <span class="brand-sub">Patient Portal</span>
+                  </span>
+                </a>
+                <button type="button" id="portalSidebarClose" class="icon-control-btn d-lg-none" aria-label="Close Sidebar"><i class="bi bi-x-lg"></i></button>
+              </div>
+
+              <nav class="portal-sidebar-nav d-grid gap-1" aria-label="Dashboard Menu">
+                <button type="button" class="portal-sidebar-btn active" data-portal-tab="overview"><i class="bi bi-grid"></i><span>Overview</span></button>
+                <button type="button" class="portal-sidebar-btn" data-portal-tab="upcoming"><i class="bi bi-calendar-event"></i><span>Upcoming Consultations</span></button>
+                <button type="button" class="portal-sidebar-btn" data-portal-tab="history"><i class="bi bi-clock-history"></i><span>Appointment History</span></button>
+                <button type="button" class="portal-sidebar-btn" data-portal-tab="plan"><i class="bi bi-clipboard2-check"></i><span>Treatment Plan</span></button>
+                <button type="button" class="portal-sidebar-btn" data-portal-tab="followup"><i class="bi bi-heart-pulse"></i><span>Follow-Up Schedule</span></button>
+                <button type="button" class="portal-sidebar-btn" data-portal-tab="prescriptions"><i class="bi bi-capsule"></i><span>Prescriptions</span></button>
+                <button type="button" class="portal-sidebar-btn" data-portal-tab="reports"><i class="bi bi-file-earmark-medical"></i><span>Medical Reports</span></button>
+                <button type="button" class="portal-sidebar-btn" data-portal-tab="profile"><i class="bi bi-person"></i><span>Patient Profile</span></button>
+              </nav>
+            </div>
+
+            <div class="pt-3 border-top border-secondary border-opacity-25">
+              <button type="button" id="portalLogoutBtn" class="portal-sidebar-btn text-gold"><i class="bi bi-box-arrow-left icon-directional"></i><span>Logout</span></button>
+            </div>
+          </aside>
+
+          <div class="portal-main">
+            <!-- DASHBOARD TOP NAVBAR -->
+            <header class="portal-topbar">
+              <div class="d-flex align-items-center gap-2 min-width-0">
+                <button type="button" id="portalSidebarOpen" class="icon-control-btn d-lg-none flex-shrink-0" aria-label="Open Dashboard Menu"><i class="bi bi-list fs-6"></i></button>
+                <span class="fw-semibold portal-topbar-title"><span class="d-none d-sm-inline">Patient </span>Dashboard</span>
+              </div>
+
+              <div class="d-flex align-items-center gap-1 gap-sm-2 flex-shrink-0">
+                <!-- Notifications Dropdown -->
+                <div class="dropdown">
+                  <button type="button" class="icon-control-btn position-relative" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
+                    <i class="bi bi-bell"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background-color: var(--gold); color: var(--navy-deep); font-size: 0.65rem;">2</span>
+                  </button>
+                  <div class="dropdown-menu dropdown-menu-end p-3 shadow-lg border" style="min-width: 280px; background-color: var(--bg-surface); color: var(--text-body);">
+                    <div class="fw-semibold small mb-2 pb-2 border-bottom">Notifications</div>
+                    <div class="small mb-2 pb-2 border-bottom">
+                      <div class="fw-semibold text-gold">Follow-Up Reminder</div>
+                      <div class="text-muted-custom">Week 4 Review scheduled for 24 Nov 2026.</div>
+                    </div>
+                    <div class="small">
+                      <div class="fw-semibold">Care Guidance</div>
+                      <div class="text-muted-custom">Continue daily broad-spectrum SPF 50+.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" class="icon-control-btn" data-dir-toggle aria-label="Switch Text Direction"><i class="bi bi-arrow-left-right"></i><span>RTL</span></button>
+                <button type="button" class="icon-control-btn" data-theme-toggle aria-label="Toggle Light/Dark Theme"><i class="bi bi-moon-stars"></i><span class="theme-label">Dark</span></button>
+
+                <!-- Profile Button with Avatar Image -->
+                <button type="button" class="icon-control-btn p-1 pe-sm-3" data-portal-jump="profile" aria-label="Patient Profile">
+                  <img src="assets/images/14.jpg" alt="Elena Rostova" class="rounded-circle" style="width: 24px; height: 24px; object-fit: cover; border: 1.5px solid var(--gold);">
+                  <span class="d-none d-sm-inline">Elena Rostova</span>
+                </button>
+              </div>
+            </header>
+
+            <div class="portal-content-area">
+            <!-- 01. OVERVIEW -->
+            <div data-portal-panel="overview">
+              <div class="mb-4">
+                <span class="spotlight-badge-pill mb-2">Patient Care Portal</span>
+                <h1 class="h2 mb-1">Welcome, Elena Rostova</h1>
+                <p class="small text-muted-custom mb-0">Personalized Aesthetic Care Plan • Suite 2B</p>
+              </div>
+              <div class="row g-3 mb-4">
+                <div class="col-sm-6 col-xl-3">
+                  <div class="portal-kpi-card">
+                    <div class="small text-muted-custom mb-1">Recovery Progress</div>
+                    <div class="h3 text-gold mb-2">75%</div>
+                    <div class="progress" style="height: 6px;"><div class="progress-bar" style="width: 75%; background-color: var(--gold);"></div></div>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                  <div class="portal-kpi-card">
+                    <div class="small text-muted-custom mb-1">Next Appointment</div>
+                    <div class="h5 mb-1">24 Nov 2026</div>
+                    <div class="small text-muted-custom">10:30 AM • Suite 2B</div>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                  <div class="portal-kpi-card">
+                    <div class="small text-muted-custom mb-1">Follow-Up Check</div>
+                    <div class="h5 mb-1">Week 4 Review</div>
+                    <div class="small text-gold">Scheduled</div>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                  <div class="portal-kpi-card">
+                    <div class="small text-muted-custom mb-1">Care Coordinator</div>
+                    <div class="h5 mb-1">Aurelia Concierge</div>
+                    <div class="small text-muted-custom">Direct Desk Support</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row g-4">
+                <div class="col-lg-7">
+                  <div class="portal-kpi-card">
+                    <h2 class="h4 mb-3">Recent Care Activity</h2>
+                    <div class="d-grid gap-3">
+                      <div class="d-flex justify-content-between align-items-center gap-3 pb-2 border-bottom">
+                        <span class="small">Initial Facial Consultation &amp; 3D Assessment</span>
+                        <span class="small text-muted-custom flex-shrink-0 text-nowrap">Completed</span>
+                      </div>
+                      <div class="d-flex justify-content-between align-items-center gap-3 pb-2 border-bottom">
+                        <span class="small">Pre-Procedure Guidance Checklist Reviewed</span>
+                        <span class="small text-muted-custom flex-shrink-0 text-nowrap">Week 1</span>
+                      </div>
+                      <div class="d-flex justify-content-between align-items-center gap-3">
+                        <span class="small">Post-Procedure LED Recovery Session</span>
+                        <span class="small text-gold fw-semibold flex-shrink-0 text-nowrap">Upcoming</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-5">
+                  <div class="portal-note-card d-flex flex-column justify-content-between">
+                    <div>
+                      <span class="small text-gold fw-semibold text-uppercase">Surgeon Care Note</span>
+                      <h3 class="h4 text-white mt-2 mb-2">Continue Gentle Skin Hydration &amp; SPF 50</h3>
+                      <p class="small text-white-50 mb-4">Avoid direct midday sun exposure and attend your scheduled follow-up review for personalized recovery guidance.</p>
+                    </div>
+                    <div>
+                      <button type="button" class="btn-gold py-2 px-4" data-portal-jump="followup">View Follow-Up Schedule</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 02. UPCOMING CONSULTATIONS -->
+            <div class="d-none" data-portal-panel="upcoming">
+              <div class="portal-kpi-card">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <h2 class="h4 mb-0">Upcoming Consultations</h2>
+                  <a href="contact.html" class="btn-luxury-outline py-1 px-3 small">Request New Slot</a>
+                </div>
+                <div class="table-responsive mb-4">
+                  <table class="table align-middle mb-0">
+                    <thead><tr><th>Date</th><th>Time</th><th>Specialist</th><th>Location</th><th>Status</th></tr></thead>
+                    <tbody>
+                      <tr><td>24 Nov 2026</td><td>10:30 AM</td><td>Dr. Julian Vance</td><td>Suite 2B</td><td><span class="badge text-bg-light border text-gold">Confirmed</span></td></tr>
+                      <tr><td>08 Dec 2026</td><td>02:00 PM</td><td>Dr. Nadia Al-Mansoor</td><td>Laser Suite 1</td><td><span class="badge text-bg-light border">Pending Review</span></td></tr>
+                      <tr><td>22 Dec 2026</td><td>11:15 AM</td><td>Post-Op Nursing Team</td><td>Recovery Lounge A</td><td><span class="badge text-bg-light border text-gold">Scheduled</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="p-3 rounded-3 section-ivory border">
+                  <div class="small fw-semibold text-gold mb-1">Pre-Visit Preparation</div>
+                  <p class="small text-muted-custom mb-0">Please arrive 15 minutes prior to your scheduled time with a clean, makeup-free face. Valet parking is available at the Al Wasl Boulevard main entrance.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 03. APPOINTMENT HISTORY -->
+            <div class="d-none" data-portal-panel="history">
+              <div class="portal-kpi-card">
+                <h2 class="h4 mb-3">Appointment History</h2>
+                <div class="d-grid gap-3">
+                  <div class="p-3 rounded-3 section-ivory border d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                      <div class="fw-semibold">10 Nov 2026 — Initial Aesthetic Consultation</div>
+                      <div class="small text-muted-custom">Dr. Julian Vance • Suite 2B • Facial proportion &amp; goal review</div>
+                    </div>
+                    <span class="badge text-bg-light border text-gold">Completed</span>
+                  </div>
+                  <div class="p-3 rounded-3 section-ivory border d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                      <div class="fw-semibold">02 Nov 2026 — 3D Digital Skin &amp; Barrier Analysis</div>
+                      <div class="small text-muted-custom">Dr. Nadia Al-Mansoor • Diagnostic Studio • Optical hydration mapping</div>
+                    </div>
+                    <span class="badge text-bg-light border text-gold">Completed</span>
+                  </div>
+                  <div class="p-3 rounded-3 section-ivory border d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                      <div class="fw-semibold">25 Oct 2026 — Pre-Care Health &amp; Wellness Screening</div>
+                      <div class="small text-muted-custom">Clinical Nursing Desk • Suite 1A • Baseline health clearance</div>
+                    </div>
+                    <span class="badge text-bg-light border text-gold">Completed</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 04. TREATMENT PLAN -->
+            <div class="d-none" data-portal-panel="plan">
+              <div class="portal-kpi-card">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+                  <div>
+                    <h2 class="h4 mb-1">Personalized Treatment Plan</h2>
+                    <p class="small text-muted-custom mb-0">Supervised by Dr. Julian Vance &amp; Dr. Nadia Al-Mansoor</p>
+                  </div>
+                  <a href="procedures.html" class="btn-luxury-outline py-1 px-3 small">Browse Procedures</a>
+                </div>
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <div class="p-3 rounded-3 section-ivory border h-100">
+                      <span class="small text-gold fw-semibold">Phase 01 • Completed</span>
+                      <h3 class="h6 mt-1 mb-2">Diagnostics &amp; Prep</h3>
+                      <p class="small text-muted-custom mb-0">3D facial imaging, skin barrier conditioning, and medical clearance.</p>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="p-3 rounded-3 section-ivory border h-100">
+                      <span class="small text-gold fw-semibold">Phase 02 • Completed</span>
+                      <h3 class="h6 mt-1 mb-2">Primary Clinical Care</h3>
+                      <p class="small text-muted-custom mb-0">Performed in Suite 2B with comfort-first monitoring and sterile protocols.</p>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="p-3 rounded-3 section-ivory border h-100" style="border-color: var(--border-gold) !important;">
+                      <span class="small text-gold fw-semibold">Phase 03 • Active</span>
+                      <h3 class="h6 mt-1 mb-2">Guided Recovery &amp; LED</h3>
+                      <p class="small text-muted-custom mb-0">Soothing LED phototherapy, barrier hydration, and scheduled surgeon reviews.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 05. FOLLOW-UP SCHEDULE -->
+            <div class="d-none" data-portal-panel="followup">
+              <div class="portal-kpi-card">
+                <h2 class="h4 mb-3">Follow-Up Schedule</h2>
+                <div class="row g-3">
+                  <div class="col-sm-6 col-lg-3"><div class="p-3 rounded-3 section-ivory border h-100"><div class="small text-gold fw-semibold">Day 3 • Completed</div><div class="fw-semibold mt-1 mb-1">Nursing Comfort Check</div><p class="small text-muted-custom mb-0">Gentle cleansing &amp; dressing review.</p></div></div>
+                  <div class="col-sm-6 col-lg-3"><div class="p-3 rounded-3 section-ivory border h-100"><div class="small text-gold fw-semibold">Day 7 • Completed</div><div class="fw-semibold mt-1 mb-1">Initial Healing Review</div><p class="small text-muted-custom mb-0">Early recovery check &amp; LED support.</p></div></div>
+                  <div class="col-sm-6 col-lg-3"><div class="p-3 rounded-3 section-ivory border h-100" style="border-color: var(--border-gold) !important;"><div class="small text-gold fw-semibold">Week 4 • Upcoming</div><div class="fw-semibold mt-1 mb-1">Surgeon Review</div><p class="small text-muted-custom mb-0">24 Nov 2026 with Dr. Julian Vance.</p></div></div>
+                  <div class="col-sm-6 col-lg-3"><div class="p-3 rounded-3 section-ivory border h-100"><div class="small text-gold fw-semibold">Month 3 • Planned</div><div class="fw-semibold mt-1 mb-1">Long-Term Progress</div><p class="small text-muted-custom mb-0">Final symmetry &amp; skin maintenance check.</p></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 06. PRESCRIPTIONS -->
+            <div class="d-none" data-portal-panel="prescriptions">
+              <div class="portal-kpi-card">
+                <h2 class="h4 mb-3">Post-Care Guidance &amp; Prescriptions</h2>
+                <div class="table-responsive">
+                  <table class="table align-middle mb-0">
+                    <thead><tr><th>Item</th><th>Usage</th><th>Schedule</th><th>Notes</th></tr></thead>
+                    <tbody>
+                      <tr><td class="fw-semibold">Gentle Barrier Recovery Balm</td><td>Topical thin layer</td><td>Morning &amp; Evening</td><td>Apply to clean skin</td></tr>
+                      <tr><td class="fw-semibold">Broad-Spectrum Mineral SPF 50+</td><td>Protective coverage</td><td>Daily (Every 3 hrs outdoors)</td><td>Avoid direct midday sun</td></tr>
+                      <tr><td class="fw-semibold">Thermal Soothing Mist</td><td>Light hydration spritz</td><td>As needed</td><td>Keep refrigerated</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- 07. MEDICAL REPORTS -->
+            <div class="d-none" data-portal-panel="reports">
+              <div class="portal-kpi-card">
+                <h2 class="h4 mb-3">Medical Reports &amp; Imaging</h2>
+                <div class="d-grid gap-3">
+                  <div class="p-3 rounded-3 section-ivory border d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                      <div class="fw-semibold">3D Facial Proportion &amp; Symmetry Summary</div>
+                      <div class="small text-muted-custom">10 Nov 2026 • Dr. Julian Vance • Optical Diagnostic Suite</div>
+                    </div>
+                    <span class="badge text-bg-light border text-gold">Reviewed</span>
+                  </div>
+                  <div class="p-3 rounded-3 section-ivory border d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                      <div class="fw-semibold">Digital Skin Hydration &amp; Barrier Scan</div>
+                      <div class="small text-muted-custom">02 Nov 2026 • Dr. Nadia Al-Mansoor • Laser &amp; Skin Department</div>
+                    </div>
+                    <span class="badge text-bg-light border text-gold">Reviewed</span>
+                  </div>
+                  <div class="p-3 rounded-3 section-ivory border d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                      <div class="fw-semibold">Pre-Procedure Health Clearance Summary</div>
+                      <div class="small text-muted-custom">25 Oct 2026 • Clinical Nursing Desk</div>
+                    </div>
+                    <span class="badge text-bg-light border text-gold">Cleared</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 08. PATIENT PROFILE -->
+            <div class="d-none" data-portal-panel="profile">
+              <div class="portal-kpi-card">
+                <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom">
+                  <img src="assets/images/14.jpg" alt="Elena Rostova" class="rounded-circle" style="width: 64px; height: 64px; object-fit: cover; border: 2px solid var(--gold);">
+                  <div>
+                    <h2 class="h4 mb-0">Elena Rostova</h2>
+                    <span class="small text-gold">Patient ID: AUR-2026-041</span>
+                  </div>
+                </div>
+                <div class="row g-3">
+                  <div class="col-md-6"><div class="small text-muted-custom">Full Name</div><div class="fw-semibold">Elena Rostova</div></div>
+                  <div class="col-md-6"><div class="small text-muted-custom">Patient ID</div><div class="fw-semibold">AUR-2026-041</div></div>
+                  <div class="col-md-6"><div class="small text-muted-custom">Email Address</div><div class="fw-semibold">elena.rostova@aureliaaesthetics.com</div></div>
+                  <div class="col-md-6"><div class="small text-muted-custom">Phone Number</div><div class="fw-semibold">+971 50 412 8890</div></div>
+                  <div class="col-md-6"><div class="small text-muted-custom">Primary Consultant</div><div class="fw-semibold">Dr. Julian Vance</div></div>
+                  <div class="col-md-6"><div class="small text-muted-custom">Preferred Clinic</div><div class="fw-semibold">Al Wasl Boulevard, Villa 400, Jumeirah</div></div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  </main>
+
+  <footer class="site-footer d-none">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4">
+          <div class="brand-mark mb-3">
+            <span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4C19.5 9.5 20.5 14.5 16 21C11.5 14.5 12.5 9.5 16 4Z"/><path d="M16 21C11.5 18 7.5 14 7 9.5C10.5 11 13.5 14 16 21Z"/><path d="M16 21C20.5 18 24.5 14 25 9.5C21.5 11 18.5 14 16 21Z"/><path d="M8 25.5C10.5 23.8 13.2 23 16 23C18.8 23 21.5 23.8 24 25.5"/><circle cx="16" cy="27" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+            <span class="brand-text-wrap">
+              <span class="brand-name text-white" data-i18n="brandName">Aurelia</span>
+              <span class="brand-sub" data-i18n="brandSub">Aesthetic Clinic</span>
+            </span>
+          </div>
+          <p class="small text-white-50 mb-3" data-i18n="footerDesc">A sanctuary of modern aesthetic surgery and personalized clinical care, uniting medical precision with natural harmony.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#" class="footer-social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4 class="h6 text-gold mb-3" data-i18n="footerQuick">Quick Links</h4>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="index.html" data-i18n="navHome1">Home 1</a></li>
+            <li><a href="home-2.html" data-i18n="navHome2">Home 2</a></li>
+            <li><a href="about.html" data-i18n="navAbout">About</a></li>
+            <li><a href="surgeons.html" data-i18n="navSurgeons">Surgeons</a></li>
+            <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4 class="h6 text-gold mb-3" data-i18n="footerProc">Procedures</h4>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="procedure-details.html?procedure=rhinoplasty" data-en="Rhinoplasty" data-ar="تجميل الأنف">Rhinoplasty</a></li>
+            <li><a href="procedure-details.html?procedure=facelift" data-en="Facelift" data-ar="شد الوجه">Facelift</a></li>
+            <li><a href="procedure-details.html?procedure=body-contouring" data-en="Body Contouring" data-ar="نحت القوام">Body Contouring</a></li>
+            <li><a href="procedure-details.html?procedure=skin-treatments" data-en="Skin Treatments" data-ar="علاجات البشرة">Skin Treatments</a></li>
+            <li><a href="procedure-details.html?procedure=hair-restoration" data-en="Hair Restoration" data-ar="زراعة الشعر">Hair Restoration</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h4 class="h6 text-gold mb-3" data-i18n="footerContact">Clinic Contact</h4>
+          <ul class="list-unstyled small d-grid gap-2 text-white-50">
+            <li><i class="bi bi-geo-alt text-gold me-2"></i><span data-i18n="footerAddress">Al Wasl Boulevard, Villa 400, Jumeirah</span></li>
+            <li><i class="bi bi-telephone text-gold me-2"></i><span data-i18n="footerPhone">+971 4 388 4500</span></li>
+            <li><i class="bi bi-envelope text-gold me-2"></i><span data-i18n="footerEmail">concierge@aureliaaesthetics.com</span></li>
+            <li><i class="bi bi-clock text-gold me-2"></i><span data-i18n="footerHours">Mon – Sat: 09:00 – 20:00</span></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 small text-white-50 pt-2">
+        <span data-i18n="footerCopy">© 2026 Aurelia Aesthetic Clinic. All rights reserved. Informational content only; clinical suitability requires medical assessment.</span>
+        <div class="d-flex gap-3">
+          <a href="contact.html" data-i18n="footerPrivacy">Privacy Policy</a>
+          <a href="contact.html" data-i18n="footerTerms">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

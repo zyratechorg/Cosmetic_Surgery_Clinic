@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Consultation | Aurelia Aesthetic Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231B2D4B' stroke='%23D4A853' stroke-width='1.5'/%3E%3Cpath d='M16 5C19.2 10 20 14.5 16 20.5C12 14.5 12.8 10 16 5Z' fill='none' stroke='%23D4A853' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M16 20.5C12 17.8 8.5 14 8 10C11.2 11.3 13.8 14.2 16 20.5Z' fill='none' stroke='%23D4A853' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M16 20.5C20 17.8 23.5 14 24 10C20.8 11.3 18.2 14.2 16 20.5Z' fill='none' stroke='%23D4A853' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='25' r='1.3' fill='%23D4A853'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container h-100 d-flex align-items-center justify-content-between gap-3">
+      <a href="index.html" class="brand-mark"><span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4C19.5 9.5 20.5 14.5 16 21C11.5 14.5 12.5 9.5 16 4Z"/><path d="M16 21C11.5 18 7.5 14 7 9.5C10.5 11 13.5 14 16 21Z"/><path d="M16 21C20.5 18 24.5 14 25 9.5C21.5 11 18.5 14 16 21Z"/><path d="M8 25.5C10.5 23.8 13.2 23 16 23C18.8 23 21.5 23.8 24 25.5"/><circle cx="16" cy="27" r="1.2" fill="currentColor" stroke="none"/></svg></span><span class="brand-text-wrap"><span class="brand-name" data-i18n="brandName">Aurelia</span><span class="brand-sub" data-i18n="brandSub">Aesthetic Clinic</span></span></a>
+      <nav class="d-none d-xl-block" aria-label="Primary Navigation">
+        <ul class="desktop-nav">
+          <li><a href="index.html" class="nav-link-item" data-i18n="navHome1">Home 1</a></li><li><a href="home-2.html" class="nav-link-item" data-i18n="navHome2">Home 2</a></li><li><a href="about.html" class="nav-link-item" data-i18n="navAbout">About</a></li><li><a href="procedures.html" class="nav-link-item" data-i18n="navProcedures">Procedures</a></li><li><a href="surgeons.html" class="nav-link-item" data-i18n="navSurgeons">Surgeons</a></li><li><a href="contact.html" class="nav-link-item" data-i18n="navContact">Contact</a></li><li><a href="patient-portal.html?view=dashboard" class="nav-link-item" data-i18n="navDashboard">Dashboard</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-control-btn d-none d-xl-inline-flex" data-dir-toggle><i class="bi bi-arrow-left-right"></i><span>RTL</span></button>
+        <button type="button" class="icon-control-btn d-none d-xl-inline-flex" data-theme-toggle><i class="bi bi-moon-stars"></i><span class="theme-label">Dark</span></button>
+        <a href="patient-portal.html?view=login" class="btn-luxury d-none d-xl-inline-flex py-2 px-3" data-i18n="navLogin">Login</a>
+        <button type="button" id="mobileMenuOpen" class="icon-control-btn d-xl-none" aria-label="Open Menu"><i class="bi bi-list fs-5"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileBackdrop" class="mobile-backdrop"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div>
+      <div class="d-flex align-items-center justify-content-between pb-3 border-bottom"><span class="brand-name" data-i18n="brandName">Aurelia</span><button type="button" id="mobileMenuClose" class="icon-control-btn" aria-label="Close Menu"><i class="bi bi-x-lg"></i></button></div>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" data-i18n="navHome1">Home 1</a></li><li><a href="home-2.html" data-i18n="navHome2">Home 2</a></li><li><a href="about.html" data-i18n="navAbout">About</a></li><li><a href="procedures.html" data-i18n="navProcedures">Procedures</a></li><li><a href="surgeons.html" data-i18n="navSurgeons">Surgeons</a></li><li><a href="contact.html" data-i18n="navContact">Contact</a></li><li><a href="patient-portal.html?view=dashboard" data-i18n="navDashboard">Dashboard</a></li>
+      </ul>
+    </div>
+    <div class="d-grid gap-2 pt-3 border-top">
+      <div class="d-flex gap-2"><button type="button" class="icon-control-btn flex-fill" data-dir-toggle><i class="bi bi-arrow-left-right"></i><span>RTL</span></button><button type="button" class="icon-control-btn flex-fill" data-theme-toggle><i class="bi bi-moon-stars"></i><span class="theme-label">Dark</span></button></div>
+      <a href="patient-portal.html?view=login" class="btn-luxury text-center" data-i18n="navLogin">Login</a>
+    </div>
+  </aside>
+
+  <main>
+    <section class="inner-page-hero">
+      <div class="container">
+        <div class="inner-page-hero-content reveal">
+          <span class="eyebrow justify-content-center" data-en="Contact &amp; Enquiries" data-ar="التواصل والاستفسارات">Contact &amp; Enquiries</span>
+          <h1 class="display-4 mb-2" data-en="Request a Private Consultation" data-ar="اطلب استشارة طبية خاصة">Request a Private Consultation</h1>
+          <p class="text-muted-custom mb-0" data-en="Submit an enquiry below. A coordinator will follow up to schedule your visit—appointments are confirmed only after review." data-ar="أرسل طلبك أدناه وسيتواصل معك المنسق لترتيب الزيارة — لا يُعد الموعد مؤكداً إلا بعد المراجعة.">
+            Submit an enquiry below. A coordinator will follow up to schedule your visit—appointments are confirmed only after review.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad section-ivory">
+      <div class="container">
+        <div class="row g-5 align-items-stretch">
+          <div class="col-lg-5 d-flex flex-column reveal">
+            <div class="p-4 rounded-4 bg-surface border mb-4">
+              <h2 class="h4 mb-3" data-en="Clinic Information" data-ar="معلومات العيادة (بيانات تجريبية)">Clinic Information</h2>
+              <ul class="list-unstyled d-grid gap-3 text-muted-custom mb-0">
+                <li><i class="bi bi-geo-alt text-gold me-2"></i><span data-i18n="footerAddress">Al Wasl Boulevard, Villa 400, Jumeirah</span></li>
+                <li><i class="bi bi-telephone text-gold me-2"></i><span data-i18n="footerPhone">+971 4 388 4500</span></li>
+                <li><i class="bi bi-envelope text-gold me-2"></i><span data-i18n="footerEmail">concierge@aureliaaesthetics.com</span></li>
+                <li><i class="bi bi-clock text-gold me-2"></i><span data-i18n="footerHours">Mon – Sat: 09:00 – 20:00</span></li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-4 bg-surface border mb-4">
+              <h2 class="h5 mb-2" data-en="Department Hours" data-ar="ساعات الأقسام">Department Hours</h2>
+              <ul class="list-unstyled small d-grid gap-2 text-muted-custom mb-0">
+                <li class="d-flex justify-content-between"><span>Surgical Consultations</span><span class="fw-semibold">09:00 – 18:00</span></li>
+                <li class="d-flex justify-content-between"><span>Skin &amp; Laser Suite</span><span class="fw-semibold">10:00 – 20:00</span></li>
+                <li class="d-flex justify-content-between"><span>Post-Op Nursing Desk</span><span class="fw-semibold">08:00 – 20:00</span></li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-4 bg-surface border flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <h2 class="h5 mb-2" data-en="Connect With Us" data-ar="تواصل معنا">Connect With Us</h2>
+                <p class="small text-muted-custom mb-3" data-en="Follow our clinic updates, educational guides, and wellness insights." data-ar="تابع تحديثات العيادة والإرشادات التثقيفية.">Follow our clinic updates, educational guides, and wellness insights.</p>
+                <ul class="list-unstyled small d-grid gap-2 text-muted-custom mb-3">
+                  <li><i class="bi bi-check2-circle text-gold me-2"></i>Private Valet &amp; Discreet Arrival</li>
+                  <li><i class="bi bi-check2-circle text-gold me-2"></i>Dedicated Patient Coordinators</li>
+                  <li><i class="bi bi-check2-circle text-gold me-2"></i>Confidential Pre-Visit Guidance</li>
+                </ul>
+              </div>
+              <div class="d-flex flex-wrap gap-2 pt-2 border-top">
+                <a href="#" class="footer-social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="footer-social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="footer-social-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a href="#" class="footer-social-btn" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                <a href="#" class="footer-social-btn" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7 d-flex flex-column reveal">
+            <div class="p-4 p-lg-5 rounded-4 bg-surface border shadow-sm h-100">
+              <h2 class="h3 mb-4" data-en="Consultation Enquiry Form" data-ar="نموذج طلب الاستشارة">Consultation Enquiry Form</h2>
+              <div id="contactFormFeedback" class="alert alert-success d-none mb-4" role="status"></div>
+              <form id="consultationEnquiryForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="contactName" class="form-label small fw-semibold" data-en="Full Name" data-ar="الاسم الكامل">Full Name</label>
+                    <input id="contactName" type="text" class="form-control form-control-luxury" required>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="contactEmail" class="form-label small fw-semibold" data-en="Email Address" data-ar="البريد الإلكتروني">Email Address</label>
+                    <input id="contactEmail" type="email" class="form-control form-control-luxury" required>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="contactPhone" class="form-label small fw-semibold" data-en="Phone Number" data-ar="رقم الهاتف">Phone Number</label>
+                    <input id="contactPhone" type="tel" class="form-control form-control-luxury" required>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="contactDate" class="form-label small fw-semibold" data-en="Preferred Consultation Date" data-ar="التاريخ المفضل للاستشارة">Preferred Consultation Date</label>
+                    <input id="contactDate" type="date" class="form-control form-control-luxury" required>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-12">
+                    <label for="contactProcedure" class="form-label small fw-semibold" data-en="Procedure of Interest" data-ar="الإجراء المطلوب">Procedure of Interest</label>
+                    <select id="contactProcedure" class="form-select form-select-luxury" required>
+                      <option value="" data-en="Select a procedure..." data-ar="اختر الإجراء...">Select a procedure...</option>
+                      <option value="rhinoplasty" data-en="Rhinoplasty" data-ar="تجميل الأنف">Rhinoplasty</option>
+                      <option value="facelift" data-en="Facelift" data-ar="شد الوجه">Facelift</option>
+                      <option value="eyelid-surgery" data-en="Eyelid Surgery" data-ar="تجميل الجفون">Eyelid Surgery</option>
+                      <option value="body-contouring" data-en="Body Contouring" data-ar="نحت القوام">Body Contouring</option>
+                      <option value="skin-treatments" data-en="Skin &amp; Laser Treatments" data-ar="علاجات البشرة والليزر">Skin &amp; Laser Treatments</option>
+                      <option value="hair-restoration" data-en="Hair Restoration" data-ar="زراعة الشعر">Hair Restoration</option>
+                    </select>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-12">
+                    <label for="contactMessage" class="form-label small fw-semibold" data-en="Message" data-ar="رسالتك">Message</label>
+                    <textarea id="contactMessage" rows="4" class="form-control form-control-luxury"></textarea>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="contactConsent">
+                      <label class="form-check-label small text-muted-custom" for="contactConsent" data-en="I understand this enquiry does not confirm an appointment and requires medical evaluation." data-ar="أفهم أن هذا الطلب لا يؤكد الموعد ويتطلب تقييماً طبياً.">
+                        I understand this enquiry does not confirm an appointment and requires medical evaluation.
+                      </label>
+                    </div>
+                    <div id="contactConsentError" class="text-danger small mt-1 d-none"></div>
+                  </div>
+                  <div class="col-12 pt-2">
+                    <button type="submit" class="btn-luxury px-5" data-en="Submit Enquiry" data-ar="إرسال الطلب">Submit Enquiry</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL-WIDTH INTERACTIVE MAP -->
+    <section class="p-0 bg-surface" aria-label="Clinic Location Map">
+      <div class="w-100" style="height: 460px;">
+        <iframe
+          title="Aurelia Aesthetic Clinic Location Map"
+          src="https://maps.google.com/maps?q=25.2048,55.2708&amp;hl=en&amp;z=15&amp;output=embed"
+          style="width: 100%; height: 100%; border: 0; display: block;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4">
+          <div class="brand-mark mb-3">
+            <span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4C19.5 9.5 20.5 14.5 16 21C11.5 14.5 12.5 9.5 16 4Z"/><path d="M16 21C11.5 18 7.5 14 7 9.5C10.5 11 13.5 14 16 21Z"/><path d="M16 21C20.5 18 24.5 14 25 9.5C21.5 11 18.5 14 16 21Z"/><path d="M8 25.5C10.5 23.8 13.2 23 16 23C18.8 23 21.5 23.8 24 25.5"/><circle cx="16" cy="27" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+            <span class="brand-text-wrap">
+              <span class="brand-name text-white" data-i18n="brandName">Aurelia</span>
+              <span class="brand-sub" data-i18n="brandSub">Aesthetic Clinic</span>
+            </span>
+          </div>
+          <p class="small text-white-50 mb-3" data-i18n="footerDesc">A sanctuary of modern aesthetic surgery and personalized clinical care, uniting medical precision with natural harmony.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#" class="footer-social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4 class="h6 text-gold mb-3" data-i18n="footerQuick">Quick Links</h4>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="index.html" data-i18n="navHome1">Home 1</a></li>
+            <li><a href="home-2.html" data-i18n="navHome2">Home 2</a></li>
+            <li><a href="about.html" data-i18n="navAbout">About</a></li>
+            <li><a href="surgeons.html" data-i18n="navSurgeons">Surgeons</a></li>
+            <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4 class="h6 text-gold mb-3" data-i18n="footerProc">Procedures</h4>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="procedure-details.html?procedure=rhinoplasty" data-en="Rhinoplasty" data-ar="تجميل الأنف">Rhinoplasty</a></li>
+            <li><a href="procedure-details.html?procedure=facelift" data-en="Facelift" data-ar="شد الوجه">Facelift</a></li>
+            <li><a href="procedure-details.html?procedure=body-contouring" data-en="Body Contouring" data-ar="نحت القوام">Body Contouring</a></li>
+            <li><a href="procedure-details.html?procedure=skin-treatments" data-en="Skin Treatments" data-ar="علاجات البشرة">Skin Treatments</a></li>
+            <li><a href="procedure-details.html?procedure=hair-restoration" data-en="Hair Restoration" data-ar="زراعة الشعر">Hair Restoration</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h4 class="h6 text-gold mb-3" data-i18n="footerContact">Clinic Contact</h4>
+          <ul class="list-unstyled small d-grid gap-2 text-white-50">
+            <li><i class="bi bi-geo-alt text-gold me-2"></i><span data-i18n="footerAddress">Al Wasl Boulevard, Villa 400, Jumeirah</span></li>
+            <li><i class="bi bi-telephone text-gold me-2"></i><span data-i18n="footerPhone">+971 4 388 4500</span></li>
+            <li><i class="bi bi-envelope text-gold me-2"></i><span data-i18n="footerEmail">concierge@aureliaaesthetics.com</span></li>
+            <li><i class="bi bi-clock text-gold me-2"></i><span data-i18n="footerHours">Mon – Sat: 09:00 – 20:00</span></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 small text-white-50 pt-2">
+        <span data-i18n="footerCopy">© 2026 Aurelia Aesthetic Clinic. All rights reserved. Informational content only; clinical suitability requires medical assessment.</span>
+        <div class="d-flex gap-3">
+          <a href="contact.html" data-i18n="footerPrivacy">Privacy Policy</a>
+          <a href="contact.html" data-i18n="footerTerms">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
