@@ -404,47 +404,69 @@
   /* --------------------------------------------------------------------------
      3. DIRECTION (LTR / RTL) & THEME CONTROLLERS
      -------------------------------------------------------------------------- */
+  const memoryStorage = {};
+
+  function safeStorageGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (e) {
+      return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+    }
+  }
+
+  function safeStorageSet(key, value) {
+    memoryStorage[key] = value;
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (e) {
+      // Ignore storage errors (e.g. private mode / restricted file:// context)
+    }
+  }
+
   function getLang() {
     return 'en';
   }
 
   function getDir() {
-    return localStorage.getItem('aurelia_dir') === 'rtl' ? 'rtl' : 'ltr';
+    return safeStorageGet('aurelia_dir') === 'rtl' ? 'rtl' : 'ltr';
   }
 
   function getTheme() {
-    return localStorage.getItem('aurelia_theme') === 'dark' ? 'dark' : 'light';
+    return safeStorageGet('aurelia_theme') === 'dark' ? 'dark' : 'light';
   }
 
   function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('aurelia_theme', theme);
+    const normalized = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', normalized);
+    document.documentElement.style.colorScheme = normalized;
+    safeStorageSet('aurelia_theme', normalized);
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
       const icon = btn.querySelector('i');
       const label = btn.querySelector('.theme-label');
       if (icon) {
-        icon.className = theme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars';
+        icon.className = normalized === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars';
       }
       if (label) {
-        label.textContent = theme === 'dark' ? I18N.en.themeLight : I18N.en.themeDark;
+        label.textContent = normalized === 'dark' ? I18N.en.themeLight : I18N.en.themeDark;
       }
+      btn.setAttribute('aria-pressed', normalized === 'dark' ? 'true' : 'false');
     });
   }
 
   function applyDirection(dir) {
+    const normalized = dir === 'rtl' ? 'rtl' : 'ltr';
     const html = document.documentElement;
     html.setAttribute('lang', 'en');
-    html.setAttribute('dir', dir);
-    localStorage.setItem('aurelia_dir', dir);
+    html.setAttribute('dir', normalized);
+    safeStorageSet('aurelia_dir', normalized);
 
     document.querySelectorAll('[data-dir-toggle], [data-lang-toggle]').forEach((btn) => {
       const span = btn.querySelector('span');
-      if (span) span.textContent = dir === 'rtl' ? 'LTR' : 'RTL';
-      btn.setAttribute('aria-label', dir === 'rtl' ? 'Switch to Left-to-Right' : 'Switch to Right-to-Left');
+      if (span) span.textContent = normalized === 'rtl' ? 'LTR' : 'RTL';
+      btn.setAttribute('aria-label', normalized === 'rtl' ? 'Switch to Left-to-Right' : 'Switch to Right-to-Left');
     });
 
-    applyTheme(getTheme());
-    document.dispatchEvent(new CustomEvent('aurelia:dirchange', { detail: { dir } }));
+    document.dispatchEvent(new CustomEvent('aurelia:dirchange', { detail: { dir: normalized } }));
   }
 
   /* --------------------------------------------------------------------------
@@ -1182,23 +1204,114 @@
     toggle();
   }
 
+  function initHeroAnimations() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    function animateHeroHeading(headingSelector, phrases) {
+      const heroHeading = document.querySelector(headingSelector);
+      if (!heroHeading) return;
+
+      const accentEl = heroHeading.querySelector('em.text-gold');
+      let charIndex = 0;
+
+      Array.from(heroHeading.childNodes).forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0) {
+          const frag = document.createDocumentFragment();
+          const words = node.textContent.split(/(\s+)/);
+          words.forEach((segment) => {
+            if (/^\s+$/.test(segment)) {
+              frag.appendChild(document.createTextNode(segment));
+              return;
+            }
+            const wordWrap = document.createElement('span');
+            wordWrap.style.display = 'inline-block';
+            wordWrap.style.whiteSpace = 'nowrap';
+            for (const ch of segment) {
+              const span = document.createElement('span');
+              span.className = 'hero-char';
+              span.style.setProperty('--char-i', String(charIndex++));
+              span.textContent = ch;
+              wordWrap.appendChild(span);
+            }
+            frag.appendChild(wordWrap);
+          });
+          heroHeading.replaceChild(frag, node);
+        }
+      });
+
+      if (accentEl && Array.isArray(phrases) && phrases.length > 1) {
+        let idx = 0;
+        setInterval(() => {
+          accentEl.classList.add('is-switching');
+          setTimeout(() => {
+            idx = (idx + 1) % phrases.length;
+            accentEl.textContent = phrases[idx];
+            accentEl.classList.remove('is-switching');
+          }, 380);
+        }, 3200);
+      }
+    }
+
+    function addHeroStars(sectionSelector, starPositions) {
+      const heroSection = document.querySelector(sectionSelector);
+      if (!heroSection || heroSection.querySelector('.hero-stars-layer')) return;
+      const starsLayer = document.createElement('div');
+      starsLayer.className = 'hero-stars-layer';
+      starsLayer.setAttribute('aria-hidden', 'true');
+      starPositions.forEach(([left, top, size, dur, delay]) => {
+        const star = document.createElement('span');
+        star.className = 'hero-star';
+        star.style.left = `${left}%`;
+        star.style.top = `${top}%`;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.setProperty('--star-dur', `${dur}s`);
+        star.style.setProperty('--star-delay', `${delay}s`);
+        star.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor"><path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4Z"/></svg>';
+        starsLayer.appendChild(star);
+      });
+      heroSection.insertBefore(starsLayer, heroSection.querySelector('.container'));
+    }
+
+    animateHeroHeading('.hero-home1 h1', ['Confidence.', 'Radiance.', 'Elegance.', 'Harmony.']);
+    animateHeroHeading('.hero-home2-content h1', ['With You.', 'In Precision.', 'Naturally.', 'With Care.']);
+
+    addHeroStars('.hero-home1', [
+      [54, 16, 13, 3.2, 0.2], [66, 12, 10, 4.1, 1.0], [88, 18, 14, 2.9, 0.5],
+      [92, 42, 11, 3.7, 1.3], [58, 48, 9, 4.3, 0.7], [86, 68, 15, 3.1, 0.4],
+      [62, 76, 10, 3.9, 1.5], [76, 86, 12, 3.4, 0.9], [46, 26, 9, 4.2, 1.7]
+    ]);
+
+    addHeroStars('.hero-home2', [
+      [12, 18, 13, 3.2, 0.2], [24, 12, 9, 4.1, 1.1], [38, 22, 11, 2.8, 0.6],
+      [62, 16, 14, 3.7, 0.4], [78, 14, 10, 4.4, 1.5], [88, 26, 15, 3.1, 0.8],
+      [9, 52, 11, 3.9, 1.3], [18, 72, 14, 2.9, 0.5], [31, 84, 9, 4.2, 1.7],
+      [72, 78, 13, 3.4, 0.9], [85, 64, 16, 2.7, 0.3], [92, 46, 10, 4.5, 1.2],
+      [48, 10, 10, 3.6, 1.8], [55, 88, 12, 3.3, 0.7], [15, 36, 8, 4.0, 2.0],
+      [82, 38, 9, 3.5, 1.6], [68, 28, 8, 4.3, 0.1], [28, 62, 8, 3.8, 1.4]
+    ]);
+  }
+
   /* --------------------------------------------------------------------------
      12. BOOTSTRAP INITIALIZATION
      -------------------------------------------------------------------------- */
-  document.addEventListener('DOMContentLoaded', () => {
+  function bootstrapApp() {
     applyTheme(getTheme());
     applyDirection(getDir());
 
-    document.querySelectorAll('[data-dir-toggle], [data-lang-toggle]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyDirection(getDir() === 'ltr' ? 'rtl' : 'ltr');
-      });
-    });
+    document.addEventListener('click', (e) => {
+      const dirBtn = e.target.closest('[data-dir-toggle], [data-lang-toggle]');
+      if (dirBtn) {
+        const currentDir = document.documentElement.getAttribute('dir') === 'rtl' ? 'rtl' : 'ltr';
+        applyDirection(currentDir === 'ltr' ? 'rtl' : 'ltr');
+        return;
+      }
 
-    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyTheme(getTheme() === 'light' ? 'dark' : 'light');
-      });
+      const themeBtn = e.target.closest('[data-theme-toggle]');
+      if (themeBtn) {
+        const currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+      }
     });
 
     initNavigation();
@@ -1217,5 +1330,12 @@
     initSurgeonsFilter();
     initPatientPortal();
     initContactForm();
-  });
+    initHeroAnimations();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootstrapApp);
+  } else {
+    bootstrapApp();
+  }
 })();
